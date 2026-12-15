@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 /* Plan: night-edition comic. Near-black page with magenta halftone dots, deep violet panels, black ink outlines and hard neon-magenta offset shadows. Bright yellow and cyan are saved for buttons and highlights. Single dark theme by choice. */
-:root{--bg:#0B0A1A;--panel:#1F1B45;--soft:#2B2660;--text:#F4F1FF;--line:#000000;--shadow:#FF2E88;--dots:rgba(255,46,136,.17);--magenta:#FF2E88;--cyan:#19B5FE;--green:#22C56E;--red:#FF4D43;--yellow:#FFD60A;--display:"Bangers","Impact","Arial Narrow",sans-serif;--body:"Comic Neue","Comic Sans MS","Trebuchet MS",sans-serif;color-scheme:dark}
+:root{--bg:#14132A;--panel:#242148;--soft:#2F2B58;--text:#DEDAEA;--line:#000000;--shadow:#CC5A92;--dots:rgba(204,90,146,.10);--magenta:#CC5A92;--cyan:#69A8CF;--green:#58A982;--red:#CC6259;--yellow:#DDC070;--display:"Bangers","Impact","Arial Narrow",sans-serif;--body:"Comic Neue","Comic Sans MS","Trebuchet MS",sans-serif;color-scheme:dark}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
 body{margin:0;font:700 17px/1.45 var(--body);color:var(--text);background:radial-gradient(circle,var(--dots) 1.5px,transparent 1.8px) 0 0/16px 16px,var(--bg)}
@@ -32,7 +32,7 @@ body{margin:0;font:700 17px/1.45 var(--body);color:var(--text);background:radial
 .bar{height:6px;background:var(--soft)}.bar i{display:block;height:100%;width:0;background:var(--magenta);transition:width .15s}
 .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
 :focus-visible{outline:4px solid var(--cyan);outline-offset:3px}
-.char svg{display:block;width:100%;height:auto;filter:drop-shadow(2.5px 0 0 #fff) drop-shadow(-2.5px 0 0 #fff) drop-shadow(0 2.5px 0 #fff) drop-shadow(0 -2.5px 0 #fff)}
+.char svg{display:block;width:100%;height:auto;filter:drop-shadow(2.5px 0 0 #E6E3EF) drop-shadow(-2.5px 0 0 #E6E3EF) drop-shadow(0 2.5px 0 #E6E3EF) drop-shadow(0 -2.5px 0 #E6E3EF)}
 </style>
 <header class="top" aria-label="Chapters">
   <div class="top-row">
@@ -47,16 +47,16 @@ body{margin:0;font:700 17px/1.45 var(--body);color:var(--text);background:radial
 <style>
 .hero{position:relative;padding:44px 0 36px;overflow:hidden}
 .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center}
-.kick{display:inline-block;font:400 22px var(--display);letter-spacing:1px;background:var(--magenta);color:#fff;border:3px solid var(--line);padding:2px 14px;transform:rotate(-2deg);box-shadow:4px 4px 0 var(--shadow)}
-h1{margin:12px 0 8px;font:400 clamp(52px,10vw,112px)/.9 var(--display);letter-spacing:2px;color:#fff;-webkit-text-stroke:3px var(--line);paint-order:stroke fill;text-shadow:6px 6px 0 var(--shadow);text-wrap:balance}
+.kick{display:inline-block;font:400 22px var(--display);letter-spacing:1px;background:var(--magenta);color:#E6E3EF;border:3px solid var(--line);padding:2px 14px;transform:rotate(-2deg);box-shadow:4px 4px 0 var(--shadow)}
+h1{margin:12px 0 8px;font:400 clamp(52px,10vw,112px)/.9 var(--display);letter-spacing:2px;color:#E6E3EF;-webkit-text-stroke:3px var(--line);paint-order:stroke fill;text-shadow:6px 6px 0 var(--shadow);text-wrap:balance}
 h1 em{font-style:normal;color:var(--cyan)}
 .sub{font:400 clamp(22px,3.4vw,32px)/1.1 var(--display);letter-spacing:1px;margin:0 0 18px}
 .hero p.lead{max-width:46ch;margin:0 0 20px}
 .btn{font:400 21px var(--display);letter-spacing:1px;color:#14121F;background:var(--yellow);border:3px solid var(--line);border-radius:10px;padding:8px 18px;box-shadow:4px 4px 0 var(--shadow);cursor:pointer;text-decoration:none;display:inline-block;transition:transform .08s,box-shadow .08s}
 .btn:hover{transform:translate(-1px,-1px);box-shadow:6px 6px 0 var(--shadow)}
 .btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--shadow)}
-.btn.cy{background:var(--cyan)}.btn.mg{background:var(--magenta);color:#fff}.btn.sm{font-size:17px;padding:5px 12px}
-.btn[aria-pressed="true"]{background:var(--magenta);color:#fff;transform:translate(3px,3px);box-shadow:1px 1px 0 var(--shadow)}
+.btn.cy{background:var(--cyan)}.btn.mg{background:var(--magenta);color:#E6E3EF}.btn.sm{font-size:17px;padding:5px 12px}
+.btn[aria-pressed="true"]{background:var(--magenta);color:#E6E3EF;transform:translate(3px,3px);box-shadow:1px 1px 0 var(--shadow)}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 .hero-art{position:relative;min-height:300px;display:flex;align-items:flex-end;justify-content:center;gap:0}
 .hero-art .sun{position:absolute;inset:0;margin:auto;width:min(340px,90%);aspect-ratio:1;z-index:0;animation:spin 40s linear infinite}
@@ -89,8 +89,8 @@ h1 em{font-style:normal;color:var(--cyan)}
 <style>
 .chap{padding:30px 0 16px}
 .ribbon{display:inline-flex;align-items:center;gap:12px;margin:0 0 6px}
-.ribbon .no{font:400 26px var(--display);background:var(--magenta);color:#fff;border:4px solid var(--line);padding:0 14px;transform:rotate(-3deg);box-shadow:4px 4px 0 var(--shadow)}
-h2{margin:0;font:400 clamp(34px,6vw,58px)/1 var(--display);letter-spacing:1.5px;color:#fff;-webkit-text-stroke:2.5px var(--line);paint-order:stroke fill;text-shadow:4px 4px 0 var(--shadow);text-wrap:balance}
+.ribbon .no{font:400 26px var(--display);background:var(--magenta);color:#E6E3EF;border:4px solid var(--line);padding:0 14px;transform:rotate(-3deg);box-shadow:4px 4px 0 var(--shadow)}
+h2{margin:0;font:400 clamp(34px,6vw,58px)/1 var(--display);letter-spacing:1.5px;color:#E6E3EF;-webkit-text-stroke:2.5px var(--line);paint-order:stroke fill;text-shadow:4px 4px 0 var(--shadow);text-wrap:balance}
 .chap>.wrap>p.intro{max-width:60ch;margin:6px 0 20px;font-size:19px}
 .strip{display:grid;gap:22px;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:22px}
 .strip.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -111,8 +111,8 @@ h2{margin:0;font:400 clamp(34px,6vw,58px)/1 var(--display);letter-spacing:1.5px;
 .say .char{flex:0 0 96px;width:96px;animation:bob 3.2s ease-in-out infinite}
 .say.r .char{animation-delay:-1.4s}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-.bubble{position:relative;flex:1;min-width:0;background:#fff;color:#14121F;border:3px solid var(--line);border-radius:18px;padding:10px 14px;font-weight:700}
-.bubble::before{content:"";position:absolute;bottom:14px;left:-13px;width:20px;height:20px;background:#fff;border-left:3px solid var(--line);border-bottom:3px solid var(--line);transform:rotate(45deg) skew(12deg,12deg)}
+.bubble{position:relative;flex:1;min-width:0;background:#E6E3EF;color:#14121F;border:3px solid var(--line);border-radius:18px;padding:10px 14px;font-weight:700}
+.bubble::before{content:"";position:absolute;bottom:14px;left:-13px;width:20px;height:20px;background:#E6E3EF;border-left:3px solid var(--line);border-bottom:3px solid var(--line);transform:rotate(45deg) skew(12deg,12deg)}
 .say.r .bubble::before{left:auto;right:-13px;border:0;border-right:3px solid var(--line);border-top:3px solid var(--line);transform:rotate(45deg) skew(12deg,12deg)}
 .bubble.shout{border-radius:6px;background:var(--yellow);font:400 24px/1.1 var(--display);letter-spacing:1px}
 .bubble.shout::before{background:var(--yellow)}
@@ -168,8 +168,8 @@ input[type=range]{width:100%;accent-color:var(--magenta);height:28px;cursor:poin
     <article class="panel wide">
       <h3>WHY DO PEOPLE USE THEM?</h3>
       <div class="use">
-        <div><svg viewBox="0 0 60 60"><path d="M8 46 L22 30 L32 38 L52 14" fill="none" stroke="#14121F" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M40 12 H53 V25" fill="none" stroke="#FF2E88" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>SPECULATE</b><span>Bet on a rise or a fall, often with leverage.</span></div>
-        <div><svg viewBox="0 0 60 60"><path d="M30 6 L52 14 V30 C52 44 42 52 30 56 C18 52 8 44 8 30 V14Z" fill="#19B5FE" stroke="#14121F" stroke-width="4" stroke-linejoin="round"/><path d="M20 30 L28 38 L42 22" fill="none" stroke="#14121F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>HEDGE</b><span>Protect coins you hold from a crash.</span></div>
+        <div><svg viewBox="0 0 60 60"><path d="M8 46 L22 30 L32 38 L52 14" fill="none" stroke="#14121F" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M40 12 H53 V25" fill="none" stroke="#CC5A92" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>SPECULATE</b><span>Bet on a rise or a fall, often with leverage.</span></div>
+        <div><svg viewBox="0 0 60 60"><path d="M30 6 L52 14 V30 C52 44 42 52 30 56 C18 52 8 44 8 30 V14Z" fill="#69A8CF" stroke="#14121F" stroke-width="4" stroke-linejoin="round"/><path d="M20 30 L28 38 L42 22" fill="none" stroke="#14121F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>HEDGE</b><span>Protect coins you hold from a crash.</span></div>
         <div><svg viewBox="0 0 60 60"><path d="M10 22 H46 M38 12 L48 22 L38 32 M50 40 H14 M22 30 L12 40 L22 50" fill="none" stroke="#14121F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>ARBITRAGE</b><span>Capture price gaps between markets.</span></div>
       </div>
     </article>
@@ -187,7 +187,7 @@ input[type=range]{width:100%;accent-color:var(--magenta);height:28px;cursor:poin
 .face.back{transform:rotateY(180deg);background:var(--panel)}
 .face h3{font:400 34px/1 var(--display);letter-spacing:1px;margin:0;color:#14121F}
 .face.front svg{width:110px;height:110px}
-.face .tap{font:400 17px var(--display);letter-spacing:1px;background:#14121F;color:#fff;padding:2px 12px;border-radius:99px}
+.face .tap{font:400 17px var(--display);letter-spacing:1px;background:#14121F;color:#E6E3EF;padding:2px 12px;border-radius:99px}
 .face.back h3{color:var(--text);font-size:28px}
 .face.back p{margin:0;font-size:16px}
 .face.back .kv{background:var(--soft);border:3px solid var(--line);border-radius:6px;padding:6px 10px;font-size:15px}
@@ -199,15 +199,15 @@ input[type=range]{width:100%;accent-color:var(--magenta);height:28px;cursor:poin
   <p class="intro">Almost everything on a crypto derivatives exchange is one of these. Tap a card to flip it.</p>
   <div class="flips">
     <button class="flip" aria-label="Futures card, tap to flip"><div class="in">
-      <div class="face front f1"><svg viewBox="0 0 100 100"><rect x="14" y="20" width="72" height="68" rx="8" fill="#fff" stroke="#14121F" stroke-width="5"/><rect x="14" y="20" width="72" height="18" fill="#FF2E88" stroke="#14121F" stroke-width="5"/><path d="M30 12 V28 M70 12 V28" stroke="#14121F" stroke-width="6" stroke-linecap="round"/><text x="50" y="76" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="30" fill="#14121F" textLength="52" lengthAdjust="spacingAndGlyphs">DEC</text></svg><h3>FUTURES</h3><span class="tap">TAP TO FLIP</span></div>
+      <div class="face front f1"><svg viewBox="0 0 100 100"><rect x="14" y="20" width="72" height="68" rx="8" fill="#E6E3EF" stroke="#14121F" stroke-width="5"/><rect x="14" y="20" width="72" height="18" fill="#CC5A92" stroke="#14121F" stroke-width="5"/><path d="M30 12 V28 M70 12 V28" stroke="#14121F" stroke-width="6" stroke-linecap="round"/><text x="50" y="76" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="30" fill="#14121F" textLength="52" lengthAdjust="spacingAndGlyphs">DEC</text></svg><h3>FUTURES</h3><span class="tap">TAP TO FLIP</span></div>
       <div class="face back"><h3>FUTURES</h3><p>An agreement to buy or sell at a <b>fixed price on a fixed date</b>.</p><p>Usually <b>cash-settled</b>: nobody ships coins, the exchange just credits or debits the difference.</p><div class="kv">Expires: <b>yes</b> (weekly, monthly, quarterly)</div><div class="kv">Example: BTC Dec-2026</div></div>
     </div></button>
     <button class="flip" aria-label="Perpetual swaps card, tap to flip"><div class="in">
-      <div class="face front f2"><svg viewBox="0 0 100 100"><path d="M50 50 C50 30 24 30 24 50 C24 70 50 70 50 50 C50 30 76 30 76 50 C76 70 50 70 50 50Z" fill="#fff" stroke="#14121F" stroke-width="6" stroke-linejoin="round"/></svg><h3>PERPS</h3><span class="tap">TAP TO FLIP</span></div>
+      <div class="face front f2"><svg viewBox="0 0 100 100"><path d="M50 50 C50 30 24 30 24 50 C24 70 50 70 50 50 C50 30 76 30 76 50 C76 70 50 70 50 50Z" fill="#E6E3EF" stroke="#14121F" stroke-width="6" stroke-linejoin="round"/></svg><h3>PERPS</h3><span class="tap">TAP TO FLIP</span></div>
       <div class="face back"><h3>PERPETUAL SWAPS</h3><p>Like a future that <b>never expires</b>. Hold for minutes or months.</p><p>A <b>funding rate</b> keeps the price glued to the real spot price. See Chapter 4.</p><div class="kv">Expires: <b>never</b></div><div class="kv">The most traded crypto derivative</div></div>
     </div></button>
     <button class="flip" aria-label="Options card, tap to flip"><div class="in">
-      <div class="face front f3"><svg viewBox="0 0 100 100"><path d="M10 30 H90 V44 A8 8 0 0 0 90 60 V74 H10 V60 A8 8 0 0 0 10 44Z" fill="#fff" stroke="#14121F" stroke-width="5" stroke-linejoin="round"/><path d="M62 30 V74" stroke="#14121F" stroke-width="4" stroke-dasharray="6 5"/><text x="36" y="58" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="22" fill="#14121F" textLength="40" lengthAdjust="spacingAndGlyphs">CALL</text></svg><h3>OPTIONS</h3><span class="tap">TAP TO FLIP</span></div>
+      <div class="face front f3"><svg viewBox="0 0 100 100"><path d="M10 30 H90 V44 A8 8 0 0 0 90 60 V74 H10 V60 A8 8 0 0 0 10 44Z" fill="#E6E3EF" stroke="#14121F" stroke-width="5" stroke-linejoin="round"/><path d="M62 30 V74" stroke="#14121F" stroke-width="4" stroke-dasharray="6 5"/><text x="36" y="58" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="22" fill="#14121F" textLength="40" lengthAdjust="spacingAndGlyphs">CALL</text></svg><h3>OPTIONS</h3><span class="tap">TAP TO FLIP</span></div>
       <div class="face back"><h3>OPTIONS</h3><p>The <b>right, not the duty</b>, to buy (call) or sell (put) at a set price.</p><p>You pay a <b>premium</b> up front. As a buyer, that premium is the most you can lose.</p><div class="kv">Expires: <b>yes</b></div><div class="kv">Trickier. Learn last.</div></div>
     </div></button>
   </div>
@@ -454,7 +454,7 @@ input[type=range]{width:100%;accent-color:var(--magenta);height:28px;cursor:poin
 .venue .ic svg{height:90px;width:auto;transition:transform .3s}
 .venue .st{font:400 22px var(--display);letter-spacing:.5px;padding:2px 10px;border:3px solid var(--line);display:inline-block;background:var(--green);color:#14121F;margin:6px 0}
 .venue.bad{background:color-mix(in srgb,var(--red) 28%,var(--soft))}
-.venue.bad .st{background:var(--red);color:#fff}
+.venue.bad .st{background:var(--red);color:#E6E3EF}
 .venue.bad .ic svg{animation:shake .6s}
 @media(max-width:860px){.vs{grid-template-columns:1fr}}
 </style>
@@ -470,11 +470,11 @@ input[type=range]{width:100%;accent-color:var(--magenta);height:28px;cursor:poin
       </div>
       <div class="vs">
         <div class="venue" id="v-cex"><h4>CENTRALIZED (CEX)</h4>
-          <div class="ic"><svg viewBox="0 0 90 90"><rect x="8" y="14" width="74" height="66" rx="6" fill="#FF9F0A" stroke="#14121F" stroke-width="5"/><circle cx="45" cy="47" r="16" fill="#fff" stroke="#14121F" stroke-width="5"/><path d="M45 36 V47 L53 52" stroke="#14121F" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M8 80 H82" stroke="#14121F" stroke-width="5"/></svg></div>
+          <div class="ic"><svg viewBox="0 0 90 90"><rect x="8" y="14" width="74" height="66" rx="6" fill="#D69D50" stroke="#14121F" stroke-width="5"/><circle cx="45" cy="47" r="16" fill="#E6E3EF" stroke="#14121F" stroke-width="5"/><path d="M45 36 V47 L53 52" stroke="#14121F" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M8 80 H82" stroke="#14121F" stroke-width="5"/></svg></div>
           <span class="st" id="cex-st">FUNDS OK</span>
           <p id="cex-tx" style="margin:0">The company holds your money and runs the order book. Fast and deep, but you trust the company.</p></div>
         <div class="venue" id="v-dex"><h4>DECENTRALIZED (DEX)</h4>
-          <div class="ic"><svg viewBox="0 0 90 90"><path d="M12 34 H78 V76 H12Z" fill="#19B5FE" stroke="#14121F" stroke-width="5" stroke-linejoin="round"/><path d="M26 34 V24 A19 19 0 0 1 64 24 V34" fill="none" stroke="#14121F" stroke-width="6"/><circle cx="45" cy="55" r="7" fill="#fff" stroke="#14121F" stroke-width="4"/></svg></div>
+          <div class="ic"><svg viewBox="0 0 90 90"><path d="M12 34 H78 V76 H12Z" fill="#69A8CF" stroke="#14121F" stroke-width="5" stroke-linejoin="round"/><path d="M26 34 V24 A19 19 0 0 1 64 24 V34" fill="none" stroke="#14121F" stroke-width="6"/><circle cx="45" cy="55" r="7" fill="#E6E3EF" stroke="#14121F" stroke-width="4"/></svg></div>
           <span class="st" id="dex-st">FUNDS OK</span>
           <p id="dex-tx" style="margin:0">Your funds sit in a smart contract, controlled by your wallet. Transparent, but code can have bugs.</p></div>
       </div>
@@ -507,16 +507,16 @@ input[type=range]{width:100%;accent-color:var(--magenta);height:28px;cursor:poin
     <article class="panel wide">
       <h3 id="ftx-h">STEP 1: THE PROMISE</h3>
       <svg id="ftx" viewBox="0 0 540 250" role="img" aria-label="Diagram of money flowing between customers, FTX and Alameda">
-        <g id="n-cust"><rect x="8" y="90" width="122" height="70" rx="10" fill="#fff" stroke="#14121F" stroke-width="4"/><text x="69" y="120" text-anchor="middle" style="font-size:15px">CUSTOMERS</text><text x="69" y="142" text-anchor="middle" class="lab2" style="fill:#14121F">deposit money</text></g>
-        <g id="n-ftx"><rect x="215" y="80" width="110" height="90" rx="10" fill="#22C56E" stroke="#14121F" stroke-width="4"/><text x="270" y="118" text-anchor="middle">FTX</text><text x="270" y="140" text-anchor="middle" class="lab2" style="fill:#14121F">the exchange</text></g>
-        <g id="n-ala"><rect x="416" y="90" width="110" height="70" rx="10" fill="#FF9F0A" stroke="#14121F" stroke-width="4"/><text x="471" y="120" text-anchor="middle">ALAMEDA</text><text x="471" y="142" text-anchor="middle" class="lab2" style="fill:#14121F">trading firm</text></g>
-        <g data-s="0,1,2,3,4"><path d="M132 115 H205" style="stroke:var(--text)" stroke-width="5" fill="none" marker-end="url(#ar)"/><circle r="9" fill="#FFD60A" stroke="#14121F" stroke-width="3"><animateMotion dur="1.6s" repeatCount="indefinite" path="M130 115 H205"/></circle></g>
+        <g id="n-cust"><rect x="8" y="90" width="122" height="70" rx="10" fill="#E6E3EF" stroke="#14121F" stroke-width="4"/><text x="69" y="120" text-anchor="middle" style="font-size:15px">CUSTOMERS</text><text x="69" y="142" text-anchor="middle" class="lab2" style="fill:#14121F">deposit money</text></g>
+        <g id="n-ftx"><rect x="215" y="80" width="110" height="90" rx="10" fill="#58A982" stroke="#14121F" stroke-width="4"/><text x="270" y="118" text-anchor="middle">FTX</text><text x="270" y="140" text-anchor="middle" class="lab2" style="fill:#14121F">the exchange</text></g>
+        <g id="n-ala"><rect x="416" y="90" width="110" height="70" rx="10" fill="#D69D50" stroke="#14121F" stroke-width="4"/><text x="471" y="120" text-anchor="middle">ALAMEDA</text><text x="471" y="142" text-anchor="middle" class="lab2" style="fill:#14121F">trading firm</text></g>
+        <g data-s="0,1,2,3,4"><path d="M132 115 H205" style="stroke:var(--text)" stroke-width="5" fill="none" marker-end="url(#ar)"/><circle r="9" fill="#DDC070" stroke="#14121F" stroke-width="3"><animateMotion dur="1.6s" repeatCount="indefinite" path="M130 115 H205"/></circle></g>
         <g data-s="0"><text x="170" y="100" text-anchor="middle" class="lab2">"Your money is safe"</text></g>
-        <g data-s="1,2,3"><path d="M327 130 H414" stroke="#FF3B30" stroke-width="6" fill="none" class="dash"/><circle r="9" fill="#FFD60A" stroke="#14121F" stroke-width="3"><animateMotion dur="1.4s" repeatCount="indefinite" path="M330 130 H408"/></circle><text x="370" y="196" text-anchor="middle" class="lab2" style="fill:#FF3B30">customer money moved out</text><path d="M370 134 V182" stroke="#FF3B30" stroke-width="2" stroke-dasharray="3 3" fill="none"/></g>
-        <g data-s="2"><rect x="410" y="28" width="122" height="40" rx="6" fill="#FFD60A" stroke="#14121F" stroke-width="3"/><text x="471" y="45" text-anchor="middle" style="font-size:14px">SPECIAL RULES</text><text x="471" y="61" text-anchor="middle" class="lab2" style="fill:#14121F;font-size:11px">no auto-liquidation</text><path d="M471 70 V88" stroke="#14121F" stroke-width="3"/></g>
-        <g data-s="3"><circle cx="330" cy="38" r="26" fill="#FF2E88" stroke="#14121F" stroke-width="4"/><text x="330" y="45" text-anchor="middle" style="fill:#fff;font-size:19px">FTT</text><path d="M296 46 Q270 54 270 78" style="stroke:var(--text)" stroke-width="3" fill="none" stroke-dasharray="5 4"/><text x="296" y="14" text-anchor="end" class="lab2">FTX made its own token</text><path d="M356 40 Q470 40 471 86" stroke="#FF2E88" stroke-width="4" fill="none" class="dash"/><text x="452" y="18" text-anchor="middle" class="lab2" style="fill:#FF2E88;font-size:11px">posted as collateral</text></g>
-        <g data-s="4"><g class="scoot"><text x="52" y="60" text-anchor="middle" style="font-size:22px;fill:#FF3B30">WITHDRAW!</text><text x="40" y="190" text-anchor="middle" style="font-size:22px;fill:#FF3B30">WITHDRAW!</text><text x="100" y="212" text-anchor="middle" style="font-size:22px;fill:#FF3B30">NOW!!</text></g><text x="270" y="204" text-anchor="middle" class="lab2">Nov 2022: doubts about Alameda's balance sheet start a run</text></g>
-        <g data-s="5"><rect x="215" y="80" width="110" height="90" rx="10" fill="#6B7280" stroke="#14121F" stroke-width="4"/><text x="270" y="116" text-anchor="middle" style="fill:#fff">FTX</text><text x="270" y="140" text-anchor="middle" style="fill:#fff;font-size:14px">VAULT EMPTY</text><g class="stamp"><rect x="190" y="182" width="160" height="36" rx="4" fill="none" stroke="#FF3B30" stroke-width="5"/><text x="270" y="208" text-anchor="middle" style="fill:#FF3B30;font-size:25px">CHAPTER 11</text></g></g>
+        <g data-s="1,2,3"><path d="M327 130 H414" stroke="#CC6259" stroke-width="6" fill="none" class="dash"/><circle r="9" fill="#DDC070" stroke="#14121F" stroke-width="3"><animateMotion dur="1.4s" repeatCount="indefinite" path="M330 130 H408"/></circle><text x="370" y="196" text-anchor="middle" class="lab2" style="fill:#CC6259">customer money moved out</text><path d="M370 134 V182" stroke="#CC6259" stroke-width="2" stroke-dasharray="3 3" fill="none"/></g>
+        <g data-s="2"><rect x="410" y="28" width="122" height="40" rx="6" fill="#DDC070" stroke="#14121F" stroke-width="3"/><text x="471" y="45" text-anchor="middle" style="font-size:14px">SPECIAL RULES</text><text x="471" y="61" text-anchor="middle" class="lab2" style="fill:#14121F;font-size:11px">no auto-liquidation</text><path d="M471 70 V88" stroke="#14121F" stroke-width="3"/></g>
+        <g data-s="3"><circle cx="330" cy="38" r="26" fill="#CC5A92" stroke="#14121F" stroke-width="4"/><text x="330" y="45" text-anchor="middle" style="fill:#E6E3EF;font-size:19px">FTT</text><path d="M296 46 Q270 54 270 78" style="stroke:var(--text)" stroke-width="3" fill="none" stroke-dasharray="5 4"/><text x="296" y="14" text-anchor="end" class="lab2">FTX made its own token</text><path d="M356 40 Q470 40 471 86" stroke="#CC5A92" stroke-width="4" fill="none" class="dash"/><text x="452" y="18" text-anchor="middle" class="lab2" style="fill:#CC5A92;font-size:11px">posted as collateral</text></g>
+        <g data-s="4"><g class="scoot"><text x="52" y="60" text-anchor="middle" style="font-size:22px;fill:#CC6259">WITHDRAW!</text><text x="40" y="190" text-anchor="middle" style="font-size:22px;fill:#CC6259">WITHDRAW!</text><text x="100" y="212" text-anchor="middle" style="font-size:22px;fill:#CC6259">NOW!!</text></g><text x="270" y="204" text-anchor="middle" class="lab2">Nov 2022: doubts about Alameda's balance sheet start a run</text></g>
+        <g data-s="5"><rect x="215" y="80" width="110" height="90" rx="10" fill="#6B7280" stroke="#14121F" stroke-width="4"/><text x="270" y="116" text-anchor="middle" style="fill:#E6E3EF">FTX</text><text x="270" y="140" text-anchor="middle" style="fill:#E6E3EF;font-size:14px">VAULT EMPTY</text><g class="stamp"><rect x="190" y="182" width="160" height="36" rx="4" fill="none" stroke="#CC6259" stroke-width="5"/><text x="270" y="208" text-anchor="middle" style="fill:#CC6259;font-size:25px">CHAPTER 11</text></g></g>
         <defs><marker id="ar" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="10" refY="8" orient="auto"><path d="M0 1 L15 8 L0 15Z" style="fill:var(--text)"/></marker></defs>
       </svg>
       <div class="stepbar" id="stepbar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -552,7 +552,7 @@ input[type=range]{width:100%;accent-color:var(--magenta);height:28px;cursor:poin
 .calc{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .calc label{font-weight:900;display:block}
 .calc input,.calc select{width:100%;font:700 17px var(--body);padding:6px 8px;border:3px solid var(--line);border-radius:6px;background:var(--panel);color:var(--text)}
-.warn{background:var(--red);color:#fff;border:3px solid var(--line);padding:8px 12px;border-radius:8px;margin-top:10px;display:none}
+.warn{background:var(--red);color:#E6E3EF;border:3px solid var(--line);padding:8px 12px;border-radius:8px;margin-top:10px;display:none}
 .okmsg{background:var(--green);color:#14121F;border:3px solid var(--line);padding:8px 12px;border-radius:8px;margin-top:10px}
 </style>
 <section class="chap" id="c9"><div class="wrap">
@@ -592,11 +592,11 @@ input[type=range]{width:100%;accent-color:var(--magenta);height:28px;cursor:poin
 .opt{font:700 18px var(--body);text-align:left;background:var(--soft);color:var(--text);border:3px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;box-shadow:3px 3px 0 var(--shadow);transition:transform .08s}
 .opt:hover:not(:disabled){transform:translate(-1px,-1px)}
 .opt.right{background:var(--green);color:#14121F;animation:hop .4s}
-.opt.wrong{background:var(--red);color:#fff;animation:shake .4s}
+.opt.wrong{background:var(--red);color:#E6E3EF;animation:shake .4s}
 @keyframes hop{50%{transform:translateY(-8px) scale(1.03)}}
 .qn{font:400 20px var(--display);letter-spacing:1px;color:var(--magenta)}
 .qq{font:400 30px/1.1 var(--display);letter-spacing:.5px;margin:4px 0}
-#score{font:400 88px/1 var(--display);color:#fff;-webkit-text-stroke:3px var(--line);paint-order:stroke fill;text-shadow:5px 5px 0 var(--shadow);text-align:center}
+#score{font:400 88px/1 var(--display);color:#E6E3EF;-webkit-text-stroke:3px var(--line);paint-order:stroke fill;text-shadow:5px 5px 0 var(--shadow);text-align:center}
 .confetti{position:fixed;top:-20px;width:10px;height:16px;z-index:50;pointer-events:none;animation:fall 1.8s ease-in forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.9}}
 </style>
@@ -645,30 +645,30 @@ function cls(el,c,on){el.classList.toggle(c,!!on)}
 /* ---------- characters ---------- */
 function nico(m){
   var f='<ellipse cx="60" cy="138" rx="40" ry="5" fill="rgba(0,0,0,.18)"/>'+
-  '<path d="M20 140 Q20 102 60 98 Q100 102 100 140Z" fill="#19B5FE" stroke="'+INK+'" stroke-width="4" stroke-linejoin="round"/><path d="M50 100 L50 118 M70 100 L70 118" stroke="'+INK+'" stroke-width="3" stroke-linecap="round"/>'+
+  '<path d="M20 140 Q20 102 60 98 Q100 102 100 140Z" fill="#69A8CF" stroke="'+INK+'" stroke-width="4" stroke-linejoin="round"/><path d="M50 100 L50 118 M70 100 L70 118" stroke="'+INK+'" stroke-width="3" stroke-linecap="round"/>'+
   '<circle cx="60" cy="62" r="34" fill="#F4C28B" stroke="'+INK+'" stroke-width="4"/>'+
   '<path d="M27 54 L20 28 L40 40 L47 16 L60 38 L75 14 L81 40 L100 26 L93 54 Q60 30 27 54Z" fill="'+INK+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>';
   var face={
-   happy:'<circle cx="47" cy="63" r="4.5" fill="'+INK+'"/><circle cx="73" cy="63" r="4.5" fill="'+INK+'"/><path d="M45 77 Q60 92 75 77Z" fill="#fff" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>',
-   rich:'<circle cx="46" cy="62" r="9" fill="#22C56E" stroke="'+INK+'" stroke-width="3"/><circle cx="74" cy="62" r="9" fill="#22C56E" stroke="'+INK+'" stroke-width="3"/><text x="46" y="67" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="14" fill="#fff">$</text><text x="74" y="67" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="14" fill="#fff">$</text><path d="M42 76 Q60 96 78 76Z" fill="#fff" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>',
-   worried:'<circle cx="47" cy="64" r="4.5" fill="'+INK+'"/><circle cx="73" cy="64" r="4.5" fill="'+INK+'"/><path d="M38 52 L53 57 M82 52 L67 57" stroke="'+INK+'" stroke-width="3.5" stroke-linecap="round"/><path d="M47 83 Q53 76 60 83 T73 83" fill="none" stroke="'+INK+'" stroke-width="3.5" stroke-linecap="round"/><path d="M92 46 Q98 56 92 60 Q86 56 92 46Z" fill="#19B5FE" stroke="'+INK+'" stroke-width="2.5"/>',
-   shocked:'<circle cx="47" cy="62" r="9" fill="#fff" stroke="'+INK+'" stroke-width="3"/><circle cx="73" cy="62" r="9" fill="#fff" stroke="'+INK+'" stroke-width="3"/><circle cx="47" cy="62" r="2.5" fill="'+INK+'"/><circle cx="73" cy="62" r="2.5" fill="'+INK+'"/><path d="M36 46 L54 50 M84 46 L66 50" stroke="'+INK+'" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="60" cy="84" rx="7" ry="9" fill="'+INK+'"/>',
-   dead:'<path d="M40 56 L54 70 M54 56 L40 70 M66 56 L80 70 M80 56 L66 70" stroke="'+INK+'" stroke-width="4" stroke-linecap="round"/><path d="M46 80 H74" stroke="'+INK+'" stroke-width="4" stroke-linecap="round"/><path d="M62 80 Q62 94 70 90 Q72 82 70 80Z" fill="#FF2E88" stroke="'+INK+'" stroke-width="2.5"/>'
+   happy:'<circle cx="47" cy="63" r="4.5" fill="'+INK+'"/><circle cx="73" cy="63" r="4.5" fill="'+INK+'"/><path d="M45 77 Q60 92 75 77Z" fill="#E6E3EF" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>',
+   rich:'<circle cx="46" cy="62" r="9" fill="#58A982" stroke="'+INK+'" stroke-width="3"/><circle cx="74" cy="62" r="9" fill="#58A982" stroke="'+INK+'" stroke-width="3"/><text x="46" y="67" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="14" fill="#E6E3EF">$</text><text x="74" y="67" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="14" fill="#E6E3EF">$</text><path d="M42 76 Q60 96 78 76Z" fill="#E6E3EF" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>',
+   worried:'<circle cx="47" cy="64" r="4.5" fill="'+INK+'"/><circle cx="73" cy="64" r="4.5" fill="'+INK+'"/><path d="M38 52 L53 57 M82 52 L67 57" stroke="'+INK+'" stroke-width="3.5" stroke-linecap="round"/><path d="M47 83 Q53 76 60 83 T73 83" fill="none" stroke="'+INK+'" stroke-width="3.5" stroke-linecap="round"/><path d="M92 46 Q98 56 92 60 Q86 56 92 46Z" fill="#69A8CF" stroke="'+INK+'" stroke-width="2.5"/>',
+   shocked:'<circle cx="47" cy="62" r="9" fill="#E6E3EF" stroke="'+INK+'" stroke-width="3"/><circle cx="73" cy="62" r="9" fill="#E6E3EF" stroke="'+INK+'" stroke-width="3"/><circle cx="47" cy="62" r="2.5" fill="'+INK+'"/><circle cx="73" cy="62" r="2.5" fill="'+INK+'"/><path d="M36 46 L54 50 M84 46 L66 50" stroke="'+INK+'" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="60" cy="84" rx="7" ry="9" fill="'+INK+'"/>',
+   dead:'<path d="M40 56 L54 70 M54 56 L40 70 M66 56 L80 70 M80 56 L66 70" stroke="'+INK+'" stroke-width="4" stroke-linecap="round"/><path d="M46 80 H74" stroke="'+INK+'" stroke-width="4" stroke-linecap="round"/><path d="M62 80 Q62 94 70 90 Q72 82 70 80Z" fill="#CC5A92" stroke="'+INK+'" stroke-width="2.5"/>'
   };
   return '<svg viewBox="0 0 120 145" aria-hidden="true" focusable="false">'+f+(face[m]||face.happy)+'</svg>';
 }
 function owl(m){
   var eyes={
-   calm:'<circle cx="46" cy="64" r="14" fill="#fff" stroke="'+INK+'" stroke-width="4.5"/><circle cx="76" cy="64" r="14" fill="#fff" stroke="'+INK+'" stroke-width="4.5"/><circle cx="48" cy="65" r="5.5" fill="'+INK+'"/><circle cx="74" cy="65" r="5.5" fill="'+INK+'"/>',
-   proud:'<circle cx="46" cy="64" r="14" fill="#fff" stroke="'+INK+'" stroke-width="4.5"/><circle cx="76" cy="64" r="14" fill="#fff" stroke="'+INK+'" stroke-width="4.5"/><path d="M38 66 Q46 56 54 66 M68 66 Q76 56 84 66" fill="none" stroke="'+INK+'" stroke-width="4" stroke-linecap="round"/>',
-   alarm:'<circle cx="46" cy="64" r="15" fill="#fff" stroke="'+INK+'" stroke-width="4.5"/><circle cx="76" cy="64" r="15" fill="#fff" stroke="'+INK+'" stroke-width="4.5"/><circle cx="46" cy="64" r="2.5" fill="'+INK+'"/><circle cx="76" cy="64" r="2.5" fill="'+INK+'"/><path d="M32 42 L54 48 M90 42 L68 48" stroke="'+INK+'" stroke-width="4" stroke-linecap="round"/>'
+   calm:'<circle cx="46" cy="64" r="14" fill="#E6E3EF" stroke="'+INK+'" stroke-width="4.5"/><circle cx="76" cy="64" r="14" fill="#E6E3EF" stroke="'+INK+'" stroke-width="4.5"/><circle cx="48" cy="65" r="5.5" fill="'+INK+'"/><circle cx="74" cy="65" r="5.5" fill="'+INK+'"/>',
+   proud:'<circle cx="46" cy="64" r="14" fill="#E6E3EF" stroke="'+INK+'" stroke-width="4.5"/><circle cx="76" cy="64" r="14" fill="#E6E3EF" stroke="'+INK+'" stroke-width="4.5"/><path d="M38 66 Q46 56 54 66 M68 66 Q76 56 84 66" fill="none" stroke="'+INK+'" stroke-width="4" stroke-linecap="round"/>',
+   alarm:'<circle cx="46" cy="64" r="15" fill="#E6E3EF" stroke="'+INK+'" stroke-width="4.5"/><circle cx="76" cy="64" r="15" fill="#E6E3EF" stroke="'+INK+'" stroke-width="4.5"/><circle cx="46" cy="64" r="2.5" fill="'+INK+'"/><circle cx="76" cy="64" r="2.5" fill="'+INK+'"/><path d="M32 42 L54 48 M90 42 L68 48" stroke="'+INK+'" stroke-width="4" stroke-linecap="round"/>'
   };
   return '<svg viewBox="0 0 120 145" aria-hidden="true" focusable="false"><ellipse cx="60" cy="139" rx="40" ry="5" fill="rgba(0,0,0,.18)"/>'+
   '<ellipse cx="60" cy="96" rx="38" ry="42" fill="#8B5E3C" stroke="'+INK+'" stroke-width="4"/><ellipse cx="60" cy="106" rx="23" ry="28" fill="#E8C9A0" stroke="'+INK+'" stroke-width="3"/>'+
   '<path d="M26 60 L22 36 L44 48Z M94 60 L98 36 L76 48Z" fill="#8B5E3C" stroke="'+INK+'" stroke-width="4" stroke-linejoin="round"/>'+
-  '<path d="M26 40 L60 28 L94 40 L60 52Z" fill="'+INK+'"/><path d="M90 42 V58" stroke="#FF2E88" stroke-width="3"/><circle cx="90" cy="60" r="3" fill="#FF2E88"/>'+
-  (eyes[m]||eyes.calm)+'<path d="M53 76 L67 76 L60 90Z" fill="#FF9F0A" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>'+
-  '<path d="M48 108 L60 114 L48 122Z M72 108 L60 114 L72 122Z" fill="#FF2E88" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/><circle cx="60" cy="114" r="4" fill="#FF2E88" stroke="'+INK+'" stroke-width="3"/>'+
+  '<path d="M26 40 L60 28 L94 40 L60 52Z" fill="'+INK+'"/><path d="M90 42 V58" stroke="#CC5A92" stroke-width="3"/><circle cx="90" cy="60" r="3" fill="#CC5A92"/>'+
+  (eyes[m]||eyes.calm)+'<path d="M53 76 L67 76 L60 90Z" fill="#D69D50" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>'+
+  '<path d="M48 108 L60 114 L48 122Z M72 108 L60 114 L72 122Z" fill="#CC5A92" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/><circle cx="60" cy="114" r="4" fill="#CC5A92" stroke="'+INK+'" stroke-width="3"/>'+
   '<path d="M24 92 Q16 112 30 126" fill="#6E4527" stroke="'+INK+'" stroke-width="4"/><path d="M96 92 Q104 112 90 126" fill="#6E4527" stroke="'+INK+'" stroke-width="4"/></svg>';
 }
 function setChar(el,mood){el.dataset.mood=mood;el.innerHTML=el.dataset.who==="nico"?nico(mood):owl(mood)}
@@ -678,9 +678,9 @@ function burst(text,fill,w){
   var pts=[],n=22,cx=100,cy=80;
   for(var i=0;i<n*2;i++){var r=i%2?44:78,a=Math.PI*i/n;pts.push((cx+Math.cos(a)*r*1.25).toFixed(1)+","+(cy+Math.sin(a)*r).toFixed(1))}
   var fs=w||40;
-  return '<svg viewBox="0 0 200 160"><polygon points="'+pts.join(" ")+'" fill="'+fill+'" stroke="'+INK+'" stroke-width="5" stroke-linejoin="round"/><text x="100" y="92" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="'+fs+'" textLength="'+Math.round(text.length*fs*0.56)+'" lengthAdjust="spacingAndGlyphs" fill="#fff" stroke="'+INK+'" stroke-width="3" paint-order="stroke" letter-spacing="1">'+text+'</text></svg>';
+  return '<svg viewBox="0 0 200 160"><polygon points="'+pts.join(" ")+'" fill="'+fill+'" stroke="'+INK+'" stroke-width="5" stroke-linejoin="round"/><text x="100" y="92" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="'+fs+'" textLength="'+Math.round(text.length*fs*0.56)+'" lengthAdjust="spacingAndGlyphs" fill="#E6E3EF" stroke="'+INK+'" stroke-width="3" paint-order="stroke" letter-spacing="1">'+text+'</text></svg>';
 }
-(function(){var g=$("#sunburst"),s="",n=16;for(var i=0;i<n;i++){var a0=2*Math.PI*i/n,a1=a0+Math.PI/n;s+='<path d="M100 100 L'+(100+Math.cos(a0)*100).toFixed(1)+' '+(100+Math.sin(a0)*100).toFixed(1)+' L'+(100+Math.cos(a1)*100).toFixed(1)+' '+(100+Math.sin(a1)*100).toFixed(1)+'Z" fill="'+(i%2?"#FF2E88":"#19B5FE")+'" opacity=".55"/>'}g.innerHTML=s})();
+(function(){var g=$("#sunburst"),s="",n=16;for(var i=0;i<n;i++){var a0=2*Math.PI*i/n,a1=a0+Math.PI/n;s+='<path d="M100 100 L'+(100+Math.cos(a0)*100).toFixed(1)+' '+(100+Math.sin(a0)*100).toFixed(1)+' L'+(100+Math.cos(a1)*100).toFixed(1)+' '+(100+Math.sin(a1)*100).toFixed(1)+'Z" fill="'+(i%2?"#CC5A92":"#69A8CF")+'" opacity=".55"/>'}g.innerHTML=s})();
 
 /* ---------- static text translation ---------- */
 var DYN={};("own-move-v own-a own-b own-a2 own-b2 lev-v mv-v s-size s-pnl s-roe s-liq s-liqd s-px run-msg crowd-v f-perp f-rate f-day f-title f-yr f-say osz-v pipe-msg o-avg o-avg2 o-slip o-fee o-fill o-fill2 opx-v op-val op-pnl op-note cex-st dex-st cex-tx dex-tx ftx-h ftx-say fstep r-not r-units r-mar r-loss r-liq r-msg chk-m quiz book gauge path opt liqpow trk stepbar").split(" ").forEach(function(k){DYN[k]=1});
@@ -754,7 +754,7 @@ $$(".flip").forEach(function(b){b.addEventListener("click",function(){b.classLis
 (function(){
   var S={dir:1,lev:5,move:0,margin:500,entry:3000,running:false,path:[0],wasLiq:false,msg:function(){return T("Press RUN THE MARKET to watch a random day of crypto trading hit your position.","Presiona CORRER EL MERCADO para ver cómo un día aleatorio de trading cripto golpea tu posición.")}};
   var lev=$("#lev"),mv=$("#mv"),char=$("#lev-char"),pow=$("#liqpow");
-  function setPow(){pow.innerHTML=burst(T("LIQUIDATED!","¡LIQUIDADO!"),"#FF3B30",27)}
+  function setPow(){pow.innerHTML=burst(T("LIQUIDATED!","¡LIQUIDADO!"),"#CC6259",27)}
   setPow();
   function calc(){
     var n=S.margin*S.lev,lm=1/S.lev-0.005,m=S.move/100*S.dir;
@@ -767,24 +767,24 @@ $$(".flip").forEach(function(b){b.addEventListener("click",function(){b.classLis
   function gauge(c){
     var px=S.entry*(1+S.move/100),g="";
     var lp=c.lp,lpIn=lp>DOM_LO&&lp<DOM_HI;
-    if(S.dir===1){var yy=lpIn?y(lp):300;g+='<rect x="0" y="'+yy+'" width="150" height="'+(300-yy)+'" fill="#FF3B30" opacity=".28"/>'}
-    else{var yy2=lpIn?y(lp):0;g+='<rect x="0" y="0" width="150" height="'+yy2+'" fill="#FF3B30" opacity=".28"/>'}
+    if(S.dir===1){var yy=lpIn?y(lp):300;g+='<rect x="0" y="'+yy+'" width="150" height="'+(300-yy)+'" fill="#CC6259" opacity=".28"/>'}
+    else{var yy2=lpIn?y(lp):0;g+='<rect x="0" y="0" width="150" height="'+yy2+'" fill="#CC6259" opacity=".28"/>'}
     g+='<line x1="46" y1="16" x2="46" y2="284" stroke="#8F8AB5" stroke-width="3"/>';
     g+='<line x1="30" y1="'+y(S.entry)+'" x2="146" y2="'+y(S.entry)+'" stroke="#6B7280" stroke-width="2" stroke-dasharray="4 4"/><text x="148" y="'+(y(S.entry)-4)+'" text-anchor="end">'+T("entry","entrada")+' $3,000</text>';
-    if(lpIn)g+='<line x1="30" y1="'+y(lp)+'" x2="146" y2="'+y(lp)+'" stroke="#FF3B30" stroke-width="4"/><text x="148" y="'+(y(lp)+(S.dir===1?15:-5))+'" text-anchor="end" style="fill:#FF3B30">'+T("liquidation","liquidación")+' '+fmt$(lp)+'</text>';
-    else g+='<text x="148" y="'+(S.dir===1?292:12)+'" text-anchor="end" style="fill:#FF3B30">'+T("liquidation","liquidación")+' '+fmt$(lp)+' '+T("(off chart)","(fuera del gráfico)")+'</text>';
+    if(lpIn)g+='<line x1="30" y1="'+y(lp)+'" x2="146" y2="'+y(lp)+'" stroke="#CC6259" stroke-width="4"/><text x="148" y="'+(y(lp)+(S.dir===1?15:-5))+'" text-anchor="end" style="fill:#CC6259">'+T("liquidation","liquidación")+' '+fmt$(lp)+'</text>';
+    else g+='<text x="148" y="'+(S.dir===1?292:12)+'" text-anchor="end" style="fill:#CC6259">'+T("liquidation","liquidación")+' '+fmt$(lp)+' '+T("(off chart)","(fuera del gráfico)")+'</text>';
     var py=y(clamp(px,DOM_LO+1,DOM_HI-1));
-    g+='<polygon points="30,'+py+' 42,'+(py-8)+' 42,'+(py+8)+'" fill="'+(c.liq?"#FF3B30":"#FF2E88")+'" stroke="'+INK+'" stroke-width="2.5"/><circle cx="46" cy="'+py+'" r="7" fill="'+(c.liq?"#FF3B30":"#FFD60A")+'" stroke="'+INK+'" stroke-width="3"/><text x="56" y="'+(py+4)+'" style="font-weight:900;font-size:13px">'+fmt$(px)+'</text>';
+    g+='<polygon points="30,'+py+' 42,'+(py-8)+' 42,'+(py+8)+'" fill="'+(c.liq?"#CC6259":"#CC5A92")+'" stroke="'+INK+'" stroke-width="2.5"/><circle cx="46" cy="'+py+'" r="7" fill="'+(c.liq?"#CC6259":"#DDC070")+'" stroke="'+INK+'" stroke-width="3"/><text x="56" y="'+(py+4)+'" style="font-weight:900;font-size:13px">'+fmt$(px)+'</text>';
     $("#gauge").innerHTML=g;
   }
   function pathDraw(c){
     var X=function(i){return 8+i*(304/120)},Y=function(m){return 70-clamp(m,-30,30)*2.15};
     var g='<line x1="8" x2="312" y1="70" y2="70" stroke="#6B7280" stroke-dasharray="4 4"/><text x="10" y="12">+30%</text><text x="10" y="134">-30%</text>';
     var lm=-S.dir*c.lm*100;
-    if(Math.abs(lm)<=30)g+='<line x1="8" x2="312" y1="'+Y(lm)+'" y2="'+Y(lm)+'" stroke="#FF3B30" stroke-width="3"/><text x="312" y="'+(Y(lm)+(lm<0?13:-4))+'" text-anchor="end" style="fill:#FF3B30">'+T("liquidation","liquidación")+'</text>';
+    if(Math.abs(lm)<=30)g+='<line x1="8" x2="312" y1="'+Y(lm)+'" y2="'+Y(lm)+'" stroke="#CC6259" stroke-width="3"/><text x="312" y="'+(Y(lm)+(lm<0?13:-4))+'" text-anchor="end" style="fill:#CC6259">'+T("liquidation","liquidación")+'</text>';
     if(S.path.length>1){
       g+='<polyline fill="none" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round" points="'+S.path.map(function(v,i){return X(i).toFixed(1)+","+Y(v).toFixed(1)}).join(" ")+'"/>';
-      var li=S.path.length-1;g+='<circle cx="'+X(li)+'" cy="'+Y(S.path[li])+'" r="5.5" fill="'+(c.liq?"#FF3B30":"#FF2E88")+'" stroke="'+INK+'" stroke-width="2.5"/>';
+      var li=S.path.length-1;g+='<circle cx="'+X(li)+'" cy="'+Y(S.path[li])+'" r="5.5" fill="'+(c.liq?"#CC6259":"#CC5A92")+'" stroke="'+INK+'" stroke-width="2.5"/>';
     }else g+='<text x="160" y="76" text-anchor="middle" style="opacity:.6">'+T("press RUN THE MARKET","presiona CORRER EL MERCADO")+'</text>';
     $("#path").innerHTML=g;
   }
@@ -918,9 +918,9 @@ $$(".flip").forEach(function(b){b.addEventListener("click",function(){b.classLis
     $("#op-note").textContent=v<=-2?T("worst case: the $2 premium","peor caso: la prima de $2"):v<0?T("still under water","aún en pérdida"):v===0?T("break-even","punto de equilibrio"):T("in profit!","¡en ganancia!");
     var pts=[];for(var q=80;q<=120;q++)pts.push(X(q).toFixed(1)+","+Y(pay(q)).toFixed(1));
     var g='<line x1="14" x2="306" y1="'+Y(0)+'" y2="'+Y(0)+'" stroke="#6B7280"/><line x1="'+X(100)+'" x2="'+X(100)+'" y1="10" y2="172" stroke="#6B7280" stroke-dasharray="4 4"/><text x="'+(X(100)+4)+'" y="22">strike $100</text>';
-    g+='<text x="16" y="'+(Y(-2)+14)+'" style="fill:#FF3B30">'+T("max loss = premium","pérdida máx. = prima")+'</text>';
-    g+='<polyline fill="none" stroke="'+(type==="call"?"#22C56E":"#FF3B30")+'" stroke-width="5" stroke-linejoin="round" points="'+pts.join(" ")+'"/>';
-    g+='<circle cx="'+X(p)+'" cy="'+Y(v)+'" r="8" fill="#FFD60A" stroke="'+INK+'" stroke-width="3.5"/>';
+    g+='<text x="16" y="'+(Y(-2)+14)+'" style="fill:#CC6259">'+T("max loss = premium","pérdida máx. = prima")+'</text>';
+    g+='<polyline fill="none" stroke="'+(type==="call"?"#58A982":"#CC6259")+'" stroke-width="5" stroke-linejoin="round" points="'+pts.join(" ")+'"/>';
+    g+='<circle cx="'+X(p)+'" cy="'+Y(v)+'" r="8" fill="#DDC070" stroke="'+INK+'" stroke-width="3.5"/>';
     g+='<text x="14" y="186">$80</text><text x="306" y="186" text-anchor="end">$120</text>';
     $("#opt").innerHTML=g;
   }
@@ -965,7 +965,7 @@ $$(".flip").forEach(function(b){b.addEventListener("click",function(){b.classLis
      [T("The money was not there. FTX halted withdrawals and filed for Chapter 11 bankruptcy on 11 Nov 2022.","El dinero no estaba. FTX frenó los retiros y se declaró en quiebra (Capítulo 11) el 11 de nov de 2022."),"alarm"]
     ];
     $$("#ftx [data-s]").forEach(function(g){g.style.display=g.dataset.s.split(",").indexOf(String(step))>-1?"":"none"});
-    $("#n-ftx rect").setAttribute("fill",step===5?"#6B7280":"#22C56E");
+    $("#n-ftx rect").setAttribute("fill",step===5?"#6B7280":"#58A982");
     $("#n-ftx").style.display=step===5?"none":"";
     $("#ftx-h").textContent=H[step];$("#ftx-say").textContent=SAY[step][0];setChar($("#ftx-owl"),SAY[step][1]);
     $$("#stepbar i").forEach(function(i,k){cls(i,"on",k<=step)});
@@ -1010,7 +1010,7 @@ $$(".flip").forEach(function(b){b.addEventListener("click",function(){b.classLis
    ["Which was a core problem at FTX and Alameda?","¿Cuál fue un problema central en FTX y Alameda?",["Customer funds were used by Alameda","The order book ran too slowly","Options were mispriced","Funding rates were too low"],["Alameda usó fondos de los clientes","El libro de órdenes era demasiado lento","Las opciones estaban mal valuadas","Las tasas de financiamiento eran muy bajas"],0,"Customer deposits were moved to Alameda and spent.","Los depósitos de los clientes se movieron a Alameda y se gastaron."]
   ];
   var i=0,score=0,picked=null,confettiDone=false,box=$("#quiz"),owlEl=$("#q-owl");
-  function conf(){var cols=["#FF2E88","#19B5FE","#FFD60A","#22C56E"];for(var k=0;k<70;k++){var c=document.createElement("i");c.className="confetti";c.style.left=Math.random()*100+"vw";c.style.background=cols[k%4];c.style.animationDelay=Math.random()*.6+"s";c.style.animationDuration=1.4+Math.random()*1.4+"s";document.body.appendChild(c);setTimeout(function(e){e.remove()},3600,c)}}
+  function conf(){var cols=["#CC5A92","#69A8CF","#DDC070","#58A982"];for(var k=0;k<70;k++){var c=document.createElement("i");c.className="confetti";c.style.left=Math.random()*100+"vw";c.style.background=cols[k%4];c.style.animationDelay=Math.random()*.6+"s";c.style.animationDuration=1.4+Math.random()*1.4+"s";document.body.appendChild(c);setTimeout(function(e){e.remove()},3600,c)}}
   function draw(){
     if(i>=Q.length){
       var great=score>=7;setChar(owlEl,great?"proud":score>=4?"calm":"alarm");
