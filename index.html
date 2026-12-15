@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crypto derivatives comic</title>
+<meta name="claude:search" content="An interactive comic-book guide for beginners to crypto derivatives exchanges. Readers scroll through illustrated panels, drag sliders to see leverage and liquidation, watch funding payments flow, fill orders against an order book, step through the FTX and Alameda story, and finish with a quiz. Bold outlines, halftone dots, speech bubbles and animated characters.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* Plan: night-edition comic. Near-black page with magenta halftone dots, deep violet panels, black ink outlines and hard neon-magenta offset shadows. Bright yellow and cyan are saved for buttons and highlights. Single dark theme by choice. */
+:root{--bg:#0B0A1A;--panel:#1F1B45;--soft:#2B2660;--text:#F4F1FF;--line:#000000;--shadow:#FF2E88;--dots:rgba(255,46,136,.17);--magenta:#FF2E88;--cyan:#19B5FE;--green:#22C56E;--red:#FF4D43;--yellow:#FFD60A;--display:"Bangers","Impact","Arial Narrow",sans-serif;--body:"Comic Neue","Comic Sans MS","Trebuchet MS",sans-serif;color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font:700 17px/1.45 var(--body);color:var(--text);background:radial-gradient(circle,var(--dots) 1.5px,transparent 1.8px) 0 0/16px 16px,var(--bg)}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:4px solid var(--magenta)}
+.top-row{max-width:1120px;margin:0 auto;display:flex;align-items:center}
+.top-in{flex:1;min-width:0;padding:8px 8px 8px 16px;display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none}
+.lang{flex:none;display:flex;margin:0 16px 0 4px;border:3px solid var(--line);border-radius:999px;overflow:hidden;background:var(--soft)}
+.lang button{font:400 17px var(--display);letter-spacing:.5px;color:var(--text);background:none;border:0;padding:3px 12px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--yellow);color:#14121F}
+.top-in::-webkit-scrollbar{display:none}
+.top b{font:400 22px var(--display);letter-spacing:1px;margin-right:8px;white-space:nowrap}
+.top a{font:400 17px var(--display);letter-spacing:.5px;color:var(--text);text-decoration:none;padding:3px 10px;border:3px solid transparent;border-radius:999px;white-space:nowrap}
+.top a:hover,.top a.on{border-color:var(--line);background:var(--yellow);color:#14121F}
+.bar{height:6px;background:var(--soft)}.bar i{display:block;height:100%;width:0;background:var(--magenta);transition:width .15s}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+:focus-visible{outline:4px solid var(--cyan);outline-offset:3px}
+.char svg{display:block;width:100%;height:auto;filter:drop-shadow(2.5px 0 0 #fff) drop-shadow(-2.5px 0 0 #fff) drop-shadow(0 2.5px 0 #fff) drop-shadow(0 -2.5px 0 #fff)}
+</style>
+<header class="top" aria-label="Chapters">
+  <div class="top-row">
+  <div class="top-in"><b>DERIVATIVES!</b>
+    <a href="#c1">1 Basics</a><a href="#c2">2 Contracts</a><a href="#c3">3 Leverage</a><a href="#c4">4 Funding</a><a href="#c5">5 Exchange</a><a href="#c6">6 Options</a><a href="#c7">7 CEX vs DEX</a><a href="#c8">8 FTX</a><a href="#c9">9 Survival</a><a href="#c10">10 Quiz</a>
+  </div>
+  <div class="lang" data-nox role="group" aria-label="Language / Idioma"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="es" aria-pressed="false">ES</button></div>
+  </div>
+  <div class="bar"><i id="prog"></i></div>
+</header>
+
+<style>
+.hero{position:relative;padding:44px 0 36px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center}
+.kick{display:inline-block;font:400 22px var(--display);letter-spacing:1px;background:var(--magenta);color:#fff;border:3px solid var(--line);padding:2px 14px;transform:rotate(-2deg);box-shadow:4px 4px 0 var(--shadow)}
+h1{margin:12px 0 8px;font:400 clamp(52px,10vw,112px)/.9 var(--display);letter-spacing:2px;color:#fff;-webkit-text-stroke:3px var(--line);paint-order:stroke fill;text-shadow:6px 6px 0 var(--shadow);text-wrap:balance}
+h1 em{font-style:normal;color:var(--cyan)}
+.sub{font:400 clamp(22px,3.4vw,32px)/1.1 var(--display);letter-spacing:1px;margin:0 0 18px}
+.hero p.lead{max-width:46ch;margin:0 0 20px}
+.btn{font:400 21px var(--display);letter-spacing:1px;color:#14121F;background:var(--yellow);border:3px solid var(--line);border-radius:10px;padding:8px 18px;box-shadow:4px 4px 0 var(--shadow);cursor:pointer;text-decoration:none;display:inline-block;transition:transform .08s,box-shadow .08s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:6px 6px 0 var(--shadow)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--shadow)}
+.btn.cy{background:var(--cyan)}.btn.mg{background:var(--magenta);color:#fff}.btn.sm{font-size:17px;padding:5px 12px}
+.btn[aria-pressed="true"]{background:var(--magenta);color:#fff;transform:translate(3px,3px);box-shadow:1px 1px 0 var(--shadow)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.hero-art{position:relative;min-height:300px;display:flex;align-items:flex-end;justify-content:center;gap:0}
+.hero-art .sun{position:absolute;inset:0;margin:auto;width:min(340px,90%);aspect-ratio:1;z-index:0;animation:spin 40s linear infinite}
+.hero-art .char{position:relative;z-index:1;width:46%}
+.coin{position:absolute;z-index:1;width:42px;height:42px;border-radius:50%;background:var(--yellow);border:3px solid var(--line);display:grid;place-items:center;font:400 22px var(--display);color:#14121F;animation:floaty 5s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-16px) rotate(8deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr}.hero-art{min-height:240px}}
+</style>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kick">A BEGINNER'S COMIC</span>
+      <h1>CRYPTO <em>DERIVATIVES</em> EXCHANGES</h1>
+      <p class="sub">Leverage, liquidations and the FTX story, in plain English.</p>
+      <p class="lead">Ten short chapters. Drag the sliders, press the buttons and break things safely, because nothing here is real money.</p>
+      <a class="btn" href="#c1">START READING</a>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg class="sun" viewBox="0 0 200 200"><g id="sunburst"></g></svg>
+      <span class="char" data-who="nico" data-mood="shocked"></span>
+      <span class="char" data-who="owl" data-mood="calm"></span>
+      <span class="coin" style="left:6%;top:10%;animation-delay:-1s">$</span>
+      <span class="coin" style="right:4%;top:22%;animation-delay:-2.5s">₿</span>
+      <span class="coin" style="left:38%;top:0;animation-delay:-3.5s;width:34px;height:34px;font-size:18px">$</span>
+    </div>
+  </div>
+</section>
+
+<style>
+.chap{padding:30px 0 16px}
+.ribbon{display:inline-flex;align-items:center;gap:12px;margin:0 0 6px}
+.ribbon .no{font:400 26px var(--display);background:var(--magenta);color:#fff;border:4px solid var(--line);padding:0 14px;transform:rotate(-3deg);box-shadow:4px 4px 0 var(--shadow)}
+h2{margin:0;font:400 clamp(34px,6vw,58px)/1 var(--display);letter-spacing:1.5px;color:#fff;-webkit-text-stroke:2.5px var(--line);paint-order:stroke fill;text-shadow:4px 4px 0 var(--shadow);text-wrap:balance}
+.chap>.wrap>p.intro{max-width:60ch;margin:6px 0 20px;font-size:19px}
+.strip{display:grid;gap:22px;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:22px}
+.strip.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.panel{position:relative;background:var(--panel);border:4px solid var(--line);border-radius:6px;box-shadow:7px 7px 0 var(--shadow);padding:16px;min-width:0;animation:none}
+.panel.in{animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+.panel.wide{grid-column:1/-1}
+@keyframes pop{from{transform:scale(.94) rotate(-1deg)}to{transform:none}}
+.panel h3{margin:0 0 8px;font:400 28px/1 var(--display);letter-spacing:1px}
+.panel h3 small{font:700 15px var(--body);letter-spacing:0;opacity:.75;margin-left:6px}
+.cap{display:inline-block;background:var(--yellow);color:#14121F;border:3px solid var(--line);padding:3px 10px;font-weight:900;font-size:15px;margin:0 0 10px;box-shadow:3px 3px 0 var(--line)}
+.panel p{margin:0 0 10px}
+@media(max-width:860px){.strip,.strip.c3{grid-template-columns:1fr}.panel.wide{grid-column:auto}}
+</style>
+
+<style>
+.say{display:flex;gap:10px;align-items:flex-end;margin:6px 0 4px}
+.say.r{flex-direction:row-reverse}
+.say .char{flex:0 0 96px;width:96px;animation:bob 3.2s ease-in-out infinite}
+.say.r .char{animation-delay:-1.4s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.bubble{position:relative;flex:1;min-width:0;background:#fff;color:#14121F;border:3px solid var(--line);border-radius:18px;padding:10px 14px;font-weight:700}
+.bubble::before{content:"";position:absolute;bottom:14px;left:-13px;width:20px;height:20px;background:#fff;border-left:3px solid var(--line);border-bottom:3px solid var(--line);transform:rotate(45deg) skew(12deg,12deg)}
+.say.r .bubble::before{left:auto;right:-13px;border:0;border-right:3px solid var(--line);border-top:3px solid var(--line);transform:rotate(45deg) skew(12deg,12deg)}
+.bubble.shout{border-radius:6px;background:var(--yellow);font:400 24px/1.1 var(--display);letter-spacing:1px}
+.bubble.shout::before{background:var(--yellow)}
+.bubble b{color:var(--magenta)}
+.bubble.shout b{color:#14121F;text-decoration:underline wavy var(--magenta)}
+.pow{display:inline-block;width:130px;height:110px}
+.pow svg{width:100%;height:100%;overflow:visible}
+.sticker{position:absolute;right:-8px;top:-22px;transform:rotate(8deg);z-index:2;pointer-events:none}
+</style>
+
+<!-- ============ CHAPTER 1 ============ -->
+<style>
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.box{background:var(--soft);border:3px solid var(--line);border-radius:8px;padding:10px 12px}
+.box h4{margin:0 0 4px;font:400 21px var(--display);letter-spacing:.5px}
+.big{font:400 34px/1 var(--display);letter-spacing:1px;font-variant-numeric:tabular-nums}
+.pos{color:var(--green)}.neg{color:var(--red)}
+.stats>*{min-width:0;overflow-wrap:anywhere}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+label.lbl{font-weight:900;display:flex;justify-content:space-between;gap:8px;margin:8px 0 2px}
+input[type=range]{width:100%;accent-color:var(--magenta);height:28px;cursor:pointer}
+.use{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.use div{background:var(--soft);border:3px solid var(--line);border-radius:8px;padding:10px;text-align:center;transition:transform .15s}
+.use div:hover{transform:rotate(-2deg) scale(1.04)}
+.use svg{width:54px;height:54px}
+.use b{display:block;font:400 21px var(--display);letter-spacing:.5px}
+.use span{font-size:14px;line-height:1.2;display:block}
+@media(max-width:520px){.mini{grid-template-columns:1fr}.use{grid-template-columns:1fr}}
+</style>
+<section class="chap" id="c1"><div class="wrap">
+  <div class="ribbon"><span class="no">CH 1</span><h2>What is a derivative?</h2></div>
+  <p class="intro">Let's meet Nico, who is new, and Professor Perp, who has seen every market crash since the dinosaurs.</p>
+  <div class="strip">
+    <article class="panel">
+      <div class="say"><span class="char" data-who="nico" data-mood="happy"></span><div class="bubble">I want to bet on Bitcoin! Do I have to <b>own</b> it?</div></div>
+      <div class="say r"><span class="char" data-who="owl" data-mood="calm"></span><div class="bubble">Nope. A <b>derivative</b> is a contract. Its value is <i>derived</i> from something else, like Bitcoin's price.</div></div>
+    </article>
+    <article class="panel">
+      <span class="cap">THINK OF IT LIKE...</span>
+      <div class="say r"><span class="char" data-who="owl" data-mood="proud"></span><div class="bubble">Betting on the score of a football match. You don't own the team or the stadium. Your payout just depends on a number.</div></div>
+      <div class="say"><span class="char" data-who="nico" data-mood="happy"></span><div class="bubble shout">Same idea, but the number is a coin price!</div></div>
+    </article>
+    <article class="panel wide">
+      <h3>TRY IT: OWN IT vs HOLD A CONTRACT <small>BTC at $90,000</small></h3>
+      <label class="lbl" for="own-move"><span>Bitcoin moves</span><span id="own-move-v">+0%</span></label>
+      <input id="own-move" type="range" min="-10" max="10" step="0.5" value="0" aria-label="Bitcoin price move percent">
+      <div class="mini" style="margin-top:12px">
+        <div class="box"><h4>OWN 1 BTC</h4><div>Money tied up: <b>$90,000</b></div><div class="big" id="own-a">$0</div><div id="own-a2">Return: 0%</div></div>
+        <div class="box"><h4>CONTRACT, 10x</h4><div>Money tied up: <b>$9,000</b> (margin)</div><div class="big" id="own-b">$0</div><div id="own-b2">Return: 0%</div></div>
+      </div>
+      <p style="margin:12px 0 0">Same dollars won or lost, but the contract needs far less cash up front. That is leverage: <b>powerful in both directions</b>. Drag below zero to see the pain.</p>
+    </article>
+    <article class="panel wide">
+      <h3>WHY DO PEOPLE USE THEM?</h3>
+      <div class="use">
+        <div><svg viewBox="0 0 60 60"><path d="M8 46 L22 30 L32 38 L52 14" fill="none" stroke="#14121F" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M40 12 H53 V25" fill="none" stroke="#FF2E88" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>SPECULATE</b><span>Bet on a rise or a fall, often with leverage.</span></div>
+        <div><svg viewBox="0 0 60 60"><path d="M30 6 L52 14 V30 C52 44 42 52 30 56 C18 52 8 44 8 30 V14Z" fill="#19B5FE" stroke="#14121F" stroke-width="4" stroke-linejoin="round"/><path d="M20 30 L28 38 L42 22" fill="none" stroke="#14121F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>HEDGE</b><span>Protect coins you hold from a crash.</span></div>
+        <div><svg viewBox="0 0 60 60"><path d="M10 22 H46 M38 12 L48 22 L38 32 M50 40 H14 M22 30 L12 40 L22 50" fill="none" stroke="#14121F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>ARBITRAGE</b><span>Capture price gaps between markets.</span></div>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<!-- ============ CHAPTER 2 ============ -->
+<style>
+.flips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.flip{perspective:1000px;min-height:310px;cursor:pointer;background:none;border:0;padding:0;text-align:left;font:inherit;color:inherit}
+.flip .in{position:relative;width:100%;height:100%;min-height:310px;transition:transform .6s cubic-bezier(.2,.9,.3,1.2);transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:4px solid var(--line);border-radius:6px;box-shadow:7px 7px 0 var(--shadow);padding:16px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.face.front{align-items:center;justify-content:center;text-align:center}
+.face.back{transform:rotateY(180deg);background:var(--panel)}
+.face h3{font:400 34px/1 var(--display);letter-spacing:1px;margin:0;color:#14121F}
+.face.front svg{width:110px;height:110px}
+.face .tap{font:400 17px var(--display);letter-spacing:1px;background:#14121F;color:#fff;padding:2px 12px;border-radius:99px}
+.face.back h3{color:var(--text);font-size:28px}
+.face.back p{margin:0;font-size:16px}
+.face.back .kv{background:var(--soft);border:3px solid var(--line);border-radius:6px;padding:6px 10px;font-size:15px}
+.f1{background:var(--cyan)}.f2{background:var(--magenta)}.f3{background:var(--green)}
+@media(max-width:860px){.flips{grid-template-columns:1fr}.flip,.flip .in{min-height:300px}}
+</style>
+<section class="chap" id="c2"><div class="wrap">
+  <div class="ribbon"><span class="no">CH 2</span><h2>Three kinds of contract</h2></div>
+  <p class="intro">Almost everything on a crypto derivatives exchange is one of these. Tap a card to flip it.</p>
+  <div class="flips">
+    <button class="flip" aria-label="Futures card, tap to flip"><div class="in">
+      <div class="face front f1"><svg viewBox="0 0 100 100"><rect x="14" y="20" width="72" height="68" rx="8" fill="#fff" stroke="#14121F" stroke-width="5"/><rect x="14" y="20" width="72" height="18" fill="#FF2E88" stroke="#14121F" stroke-width="5"/><path d="M30 12 V28 M70 12 V28" stroke="#14121F" stroke-width="6" stroke-linecap="round"/><text x="50" y="76" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="30" fill="#14121F" textLength="52" lengthAdjust="spacingAndGlyphs">DEC</text></svg><h3>FUTURES</h3><span class="tap">TAP TO FLIP</span></div>
+      <div class="face back"><h3>FUTURES</h3><p>An agreement to buy or sell at a <b>fixed price on a fixed date</b>.</p><p>Usually <b>cash-settled</b>: nobody ships coins, the exchange just credits or debits the difference.</p><div class="kv">Expires: <b>yes</b> (weekly, monthly, quarterly)</div><div class="kv">Example: BTC Dec-2026</div></div>
+    </div></button>
+    <button class="flip" aria-label="Perpetual swaps card, tap to flip"><div class="in">
+      <div class="face front f2"><svg viewBox="0 0 100 100"><path d="M50 50 C50 30 24 30 24 50 C24 70 50 70 50 50 C50 30 76 30 76 50 C76 70 50 70 50 50Z" fill="#fff" stroke="#14121F" stroke-width="6" stroke-linejoin="round"/></svg><h3>PERPS</h3><span class="tap">TAP TO FLIP</span></div>
+      <div class="face back"><h3>PERPETUAL SWAPS</h3><p>Like a future that <b>never expires</b>. Hold for minutes or months.</p><p>A <b>funding rate</b> keeps the price glued to the real spot price. See Chapter 4.</p><div class="kv">Expires: <b>never</b></div><div class="kv">The most traded crypto derivative</div></div>
+    </div></button>
+    <button class="flip" aria-label="Options card, tap to flip"><div class="in">
+      <div class="face front f3"><svg viewBox="0 0 100 100"><path d="M10 30 H90 V44 A8 8 0 0 0 90 60 V74 H10 V60 A8 8 0 0 0 10 44Z" fill="#fff" stroke="#14121F" stroke-width="5" stroke-linejoin="round"/><path d="M62 30 V74" stroke="#14121F" stroke-width="4" stroke-dasharray="6 5"/><text x="36" y="58" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="22" fill="#14121F" textLength="40" lengthAdjust="spacingAndGlyphs">CALL</text></svg><h3>OPTIONS</h3><span class="tap">TAP TO FLIP</span></div>
+      <div class="face back"><h3>OPTIONS</h3><p>The <b>right, not the duty</b>, to buy (call) or sell (put) at a set price.</p><p>You pay a <b>premium</b> up front. As a buyer, that premium is the most you can lose.</p><div class="kv">Expires: <b>yes</b></div><div class="kv">Trickier. Learn last.</div></div>
+    </div></button>
+  </div>
+  <div class="strip" style="margin-top:22px">
+    <article class="panel wide">
+      <div class="say r"><span class="char" data-who="owl" data-mood="calm"></span><div class="bubble"><b>Pro tip:</b> <b>Linear</b> contracts use stablecoins as collateral, so profit and loss are in dollars. <b>Inverse</b> contracts use the coin itself, so your collateral also moves with the market. Start with linear.</div></div>
+    </article>
+  </div>
+</div></section>
+
+<!-- ============ CHAPTER 3 ============ -->
+<style>
+.lab{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:18px}
+.ctrl .seg{display:flex;gap:10px;margin-bottom:6px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.stats .box .big{font-size:30px}
+.stats small{display:block;font-size:13px;opacity:.8;line-height:1.2}
+.gauge-wrap{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px}
+.gauge-top{display:flex;gap:10px;align-items:flex-end;width:100%}
+.gauge-top .char{flex:0 0 92px;width:92px;animation:bob 3s ease-in-out infinite}
+#gauge{flex:1;min-width:0;height:300px;background:var(--soft);border:3px solid var(--line);border-radius:8px}
+#gauge text{font:700 12px var(--body);fill:var(--text)}
+.pathbox{width:100%;background:var(--soft);border:3px solid var(--line);border-radius:8px}
+.pathbox text{font:700 11px var(--body);fill:var(--text)}
+#liqpow{position:absolute;left:50%;top:30%;transform:translate(-50%,-50%) rotate(-6deg);pointer-events:none;display:none;z-index:3;text-align:center}
+#liqpow.show{display:block;animation:slam .5s cubic-bezier(.2,1.6,.4,1)}
+#liqpow svg{width:170px;height:136px;overflow:visible;filter:drop-shadow(4px 4px 0 rgba(0,0,0,.35))}
+@keyframes slam{from{transform:translate(-50%,-50%) scale(2.6) rotate(-20deg);opacity:0}to{transform:translate(-50%,-50%) scale(1) rotate(-6deg);opacity:1}}
+.shake{animation:shake .5s}
+@keyframes shake{0%,100%{transform:none}20%{transform:translate(-8px,3px) rotate(-1deg)}40%{transform:translate(7px,-4px) rotate(1deg)}60%{transform:translate(-5px,2px)}80%{transform:translate(4px,-2px)}}
+.note{font-size:15px;background:var(--soft);border:3px dashed var(--line);border-radius:8px;padding:8px 12px;margin-top:12px}
+@media(max-width:860px){.lab{grid-template-columns:1fr}}
+</style>
+<section class="chap" id="c3"><div class="wrap">
+  <div class="ribbon"><span class="no">CH 3</span><h2>Leverage and liquidation</h2></div>
+  <p class="intro">Margin is the cash you put down. Leverage is how many times bigger your position is than that cash. Play with the lab below. Ether starts at $3,000 and you post $500.</p>
+  <div class="strip">
+    <article class="panel wide" id="levpanel">
+      <h3>THE LEVERAGE LAB <small>simplified, no fees</small></h3>
+      <div class="lab">
+        <div class="ctrl">
+          <div class="seg" role="group" aria-label="Position direction">
+            <button class="btn sm cy" id="b-long" aria-pressed="true">LONG (bet on up)</button>
+            <button class="btn sm cy" id="b-short" aria-pressed="false">SHORT (bet on down)</button>
+          </div>
+          <label class="lbl" for="lev"><span>Leverage</span><span id="lev-v">5x</span></label>
+          <input id="lev" type="range" min="1" max="50" step="1" value="5" aria-label="Leverage multiplier">
+          <label class="lbl" for="mv"><span>Ether price moves</span><span id="mv-v">+0%</span></label>
+          <input id="mv" type="range" min="-30" max="30" step="0.5" value="0" aria-label="Ether price move percent">
+          <div class="row" style="margin-top:12px">
+            <button class="btn mg" id="run">RUN THE MARKET</button>
+            <button class="btn sm" id="reset">RESET</button>
+          </div>
+          <div class="stats" aria-live="polite">
+            <div class="box"><h4>POSITION SIZE</h4><div class="big" id="s-size">$2,500</div><small>your $500 x leverage</small></div>
+            <div class="box"><h4>PROFIT / LOSS</h4><div class="big" id="s-pnl">$0</div><small id="s-roe">0% of your margin</small></div>
+            <div class="box"><h4>LIQUIDATION PRICE</h4><div class="big" id="s-liq">$2,415</div><small id="s-liqd">19.5% away</small></div>
+            <div class="box"><h4>PRICE NOW</h4><div class="big" id="s-px">$3,000</div><small>entry $3,000</small></div>
+          </div>
+          <div class="note" id="run-msg">Press RUN THE MARKET to watch a random day of crypto trading hit your position.</div>
+        </div>
+        <div class="gauge-wrap">
+          <div class="gauge-top">
+            <span class="char" id="lev-char" data-who="nico" data-mood="happy"></span>
+            <svg id="gauge" viewBox="0 0 150 300" role="img" aria-label="Price gauge showing entry, current price and liquidation line"></svg>
+          </div>
+          <svg class="pathbox" id="path" viewBox="0 0 320 140" role="img" aria-label="Simulated price path"></svg>
+          <div id="liqpow" aria-hidden="true"></div>
+        </div>
+      </div>
+    </article>
+    <article class="panel">
+      <div class="say r"><span class="char" data-who="owl" data-mood="alarm"></span><div class="bubble"><b>Liquidation</b> means the exchange force-closes you when your margin is nearly gone. Rule of thumb: distance to liquidation is about <b>100% ÷ leverage</b>.</div></div>
+    </article>
+    <article class="panel">
+      <div class="say"><span class="char" data-who="nico" data-mood="shocked"></span><div class="bubble shout">At 50x, a 2% wiggle wipes me out?!</div></div>
+      <p style="margin:6px 0 0">Yes. That is normal noise in crypto. Real exchanges liquidate a bit sooner because they require a <b>maintenance margin</b> buffer, which is why the lab says $2,415 for 5x, not $2,400.</p>
+    </article>
+  </div>
+</div></section>
+
+<!-- ============ CHAPTER 4 ============ -->
+<style>
+.fund{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center}
+.lanes{display:flex;align-items:center;gap:0;margin:10px 0}
+.team{flex:0 0 104px;text-align:center;border:4px solid var(--line);border-radius:10px;padding:10px 4px;font:400 26px var(--display);letter-spacing:1px;color:#14121F;transition:background .3s,transform .3s}
+.team small{display:block;font:700 13px var(--body);letter-spacing:0}
+#tl{background:var(--green)}#ts{background:var(--red)}
+.track{position:relative;flex:1;height:54px;overflow:hidden;min-width:0}
+.track::after{content:"";position:absolute;left:0;right:0;top:50%;border-top:4px dashed var(--line);opacity:.35}
+.track i{position:absolute;top:10px;left:-34px;width:34px;height:34px;border-radius:50%;background:var(--yellow);border:3px solid var(--line);display:grid;place-items:center;font:400 18px var(--display);color:#14121F;font-style:normal;animation:flow var(--dur,2s) linear infinite;animation-delay:calc(var(--i)*var(--gap,.4s)*-1)}
+.track.rev i{animation-direction:reverse}
+.track.idle i{animation-play-state:paused;opacity:.25}
+@keyframes flow{from{left:-34px}to{left:100%}}
+.prices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:860px){.fund{grid-template-columns:1fr}.team{flex-basis:82px;font-size:21px}}
+</style>
+<section class="chap" id="c4"><div class="wrap">
+  <div class="ribbon"><span class="no">CH 4</span><h2>Funding: the tug of war</h2></div>
+  <p class="intro">A perpetual contract has no expiry date to pull its price back to reality. So every few hours one side pays the other. Slide the crowd and watch the coins move.</p>
+  <div class="strip">
+    <article class="panel wide">
+      <h3>FUNDING MACHINE <small>simplified</small></h3>
+      <div class="fund">
+        <div>
+          <label class="lbl" for="crowd"><span>Who is crowded?</span><span id="crowd-v">Balanced</span></label>
+          <input id="crowd" type="range" min="-100" max="100" step="5" value="60" aria-label="Crowd balance from too many shorts to too many longs">
+          <div class="row" style="justify-content:space-between;font-size:14px"><span>more shorts</span><span>more longs</span></div>
+          <div class="lanes" aria-hidden="true">
+            <div class="team" id="tl">LONGS<small>bet up</small></div>
+            <div class="track" id="trk"></div>
+            <div class="team" id="ts">SHORTS<small>bet down</small></div>
+          </div>
+          <div class="prices">
+            <div class="box"><h4>SPOT PRICE</h4><div class="big">$3,000</div></div>
+            <div class="box"><h4>PERP PRICE</h4><div class="big" id="f-perp">$3,000</div></div>
+          </div>
+        </div>
+        <div>
+          <div class="box" aria-live="polite">
+            <h4 id="f-title">LONGS PAY SHORTS</h4>
+            <div><span>Funding rate:</span> <b id="f-rate">0.060%</b> <span>per 8 hours</span></div>
+            <div>On a <b>$10,000</b> long:</div>
+            <div class="big" id="f-day">-$18 / day</div>
+            <div id="f-yr" style="font-size:15px">About 65.7% a year on position size</div>
+          </div>
+          <div class="say r" style="margin-top:14px"><span class="char" data-who="owl" data-mood="calm"></span><div class="bubble" id="f-say">Perp above spot means too many longs. The crowded side pays, which nudges the price back down.</div></div>
+        </div>
+      </div>
+    </article>
+    <article class="panel wide">
+      <div class="say"><span class="char" data-who="nico" data-mood="worried"></span><div class="bubble">So holding a leveraged long can cost money even if the price does not move?</div></div>
+      <div class="say r"><span class="char" data-who="owl" data-mood="proud"></span><div class="bubble">Exactly. At 0.01% per 8 hours on a $10,000 position that is $3 a day, about <b>11% a year</b> on the position. With 10x leverage that is <b>109% of your margin a year</b>. Funding is traders paying each other, not a fee to the exchange.</div></div>
+    </article>
+  </div>
+</div></section>
+
+<!-- ============ CHAPTER 5 ============ -->
+<style>
+.pipe{display:flex;align-items:stretch;gap:6px;margin:10px 0 6px;flex-wrap:wrap}
+.node{flex:1 1 90px;text-align:center;background:var(--soft);border:3px solid var(--line);border-radius:8px;padding:8px 4px;font:400 17px/1.05 var(--display);letter-spacing:.5px;transition:background .2s,transform .2s}
+.node small{display:block;font:700 12px/1.1 var(--body);letter-spacing:0;margin-top:3px}
+.node.on{background:var(--yellow);color:#14121F;transform:translateY(-6px) rotate(-1.5deg)}
+.node.done{background:var(--green);color:#14121F}
+.arrow{align-self:center;font:400 24px var(--display)}
+.book{width:100%;border-collapse:separate;border-spacing:0 3px;font-variant-numeric:tabular-nums}
+.book td{padding:3px 8px;position:relative;font-size:15px}
+.book .lv{position:absolute;inset:0;z-index:0;opacity:.28;transform-origin:right center;transition:transform .5s}
+.book td span{position:relative;z-index:1}
+.book .ask .lv{background:var(--red)}.book .bid .lv{background:var(--green)}
+.book tr.eaten td{text-decoration:line-through}.book tr.eaten .lv{transform:scaleX(0)}
+.book tr.part .lv{transform:scaleX(.5)}
+.spread{text-align:center;font:400 18px var(--display);background:var(--yellow);color:#14121F;border:3px solid var(--line)}
+.live{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--red);margin-right:6px;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.2}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+</style>
+<section class="chap" id="c5"><div class="wrap">
+  <div class="ribbon"><span class="no">CH 5</span><h2>Inside the exchange</h2></div>
+  <p class="intro">An exchange is a robot referee. Send a market order and follow it through the machine, then see what it does to the order book.</p>
+  <div class="strip">
+    <article class="panel wide">
+      <h3>SEND AN ORDER <small>Ether perp, illustrative numbers</small></h3>
+      <div class="pipe" id="pipe" aria-label="Order pipeline">
+        <div class="node">TRADER<small>you</small></div><span class="arrow">▶</span>
+        <div class="node">GATEWAY<small>login ok?</small></div><span class="arrow">▶</span>
+        <div class="node">RISK ENGINE<small>enough margin?</small></div><span class="arrow">▶</span>
+        <div class="node">MATCHING<small>find sellers</small></div><span class="arrow">▶</span>
+        <div class="node">SETTLEMENT<small>update balances</small></div>
+      </div>
+      <div class="note" id="pipe-msg" style="margin:0 0 14px">Pick a size, then press MARKET BUY.</div>
+      <div class="two">
+        <div>
+          <label class="lbl" for="osz"><span>Buy size</span><span id="osz-v">5 ETH</span></label>
+          <input id="osz" type="range" min="0.5" max="20" step="0.5" value="5" aria-label="Order size in ETH">
+          <div class="row" style="margin:10px 0"><button class="btn mg" id="buy">MARKET BUY</button><button class="btn sm" id="breset">RESET BOOK</button></div>
+          <div class="stats" aria-live="polite">
+            <div class="box"><h4>AVG FILL</h4><div class="big" id="o-avg">-</div><small id="o-avg2">best ask is $3,001.00</small></div>
+            <div class="box"><h4>SLIPPAGE</h4><div class="big" id="o-slip">-</div><small>vs best ask</small></div>
+            <div class="box"><h4>TAKER FEE</h4><div class="big" id="o-fee">-</div><small>0.05% of size</small></div>
+            <div class="box"><h4>FILLED</h4><div class="big" id="o-fill">-</div><small id="o-fill2"></small></div>
+          </div>
+        </div>
+        <div>
+          <table class="book" aria-label="Order book"><caption style="text-align:left;font:400 21px var(--display);letter-spacing:.5px"><span class="live"></span>ORDER BOOK</caption><tbody id="book"></tbody></table>
+        </div>
+      </div>
+    </article>
+    <article class="panel">
+      <div class="say r"><span class="char" data-who="owl" data-mood="calm"></span><div class="bubble"><b>Bids</b> are buyers. <b>Asks</b> are sellers. A <b>market order</b> grabs the cheapest asks first and keeps climbing until it is full. Big orders in a thin book get worse prices. That gap is <b>slippage</b>.</div></div>
+    </article>
+    <article class="panel">
+      <div class="say"><span class="char" data-who="nico" data-mood="happy"></span><div class="bubble">What if I wait with a <b>limit order</b> instead?</div></div>
+      <div class="say r"><span class="char" data-who="owl" data-mood="proud"></span><div class="bubble">Then you sit in the book as a <b>maker</b> and pay a smaller fee. Market orders are <b>takers</b>. Fast costs more.</div></div>
+    </article>
+    <article class="panel wide">
+      <h3>THE SAFETY CREW (always running)</h3>
+      <div class="use">
+        <div><b>MARK PRICE</b><span>An average across several exchanges. Liquidations use it, so nobody can fake a crash on one venue.</span></div>
+        <div><b>LIQUIDATION ENGINE</b><span>Closes positions before they lose more than their margin.</span></div>
+        <div><b>INSURANCE FUND</b><span>A reserve that covers losses a liquidation could not. If it runs out, profitable traders can be force-closed (ADL).</span></div>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<!-- ============ CHAPTER 6 ============ -->
+<style>
+#opt{width:100%;background:var(--soft);border:3px solid var(--line);border-radius:8px}
+#opt text{font:700 11px var(--body);fill:var(--text)}
+</style>
+<section class="chap" id="c6"><div class="wrap">
+  <div class="ribbon"><span class="no">CH 6</span><h2>Options: a ticket, not a bet</h2></div>
+  <p class="intro">An option buyer can only lose the ticket price. Strike is $100, the premium is $2, and you pick where the price lands at expiry.</p>
+  <div class="strip">
+    <article class="panel wide">
+      <div class="two">
+        <div>
+          <div class="seg row" role="group" aria-label="Option type">
+            <button class="btn sm cy" id="o-call" aria-pressed="true">CALL (bet on up)</button>
+            <button class="btn sm cy" id="o-put" aria-pressed="false">PUT (bet on down)</button>
+          </div>
+          <label class="lbl" for="opx"><span>Price at expiry</span><span id="opx-v">$100</span></label>
+          <input id="opx" type="range" min="80" max="120" step="1" value="100" aria-label="Price at expiry">
+          <div class="stats" aria-live="polite">
+            <div class="box"><h4>OPTION WORTH</h4><div class="big" id="op-val">$0</div></div>
+            <div class="box"><h4>YOUR PROFIT</h4><div class="big" id="op-pnl">-$2</div><small id="op-note">worst case: the premium</small></div>
+          </div>
+          <div class="say r" style="margin-top:12px"><span class="char" data-who="owl" data-mood="proud"></span><div class="bubble">Break-even is the strike plus the premium for a call, or minus it for a put. Compare with Chapter 3: a leveraged short can be <b>liquidated</b>. A bought option cannot lose more than its price.</div></div>
+        </div>
+        <svg id="opt" viewBox="0 0 320 190" role="img" aria-label="Option profit chart"></svg>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<!-- ============ CHAPTER 7 ============ -->
+<style>
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.venue{border:4px solid var(--line);border-radius:8px;padding:14px;background:var(--soft);transition:background .3s}
+.venue h4{margin:0;font:400 26px var(--display);letter-spacing:1px}
+.venue .ic{height:92px;display:grid;place-items:center}
+.venue .ic svg{height:90px;width:auto;transition:transform .3s}
+.venue .st{font:400 22px var(--display);letter-spacing:.5px;padding:2px 10px;border:3px solid var(--line);display:inline-block;background:var(--green);color:#14121F;margin:6px 0}
+.venue.bad{background:color-mix(in srgb,var(--red) 28%,var(--soft))}
+.venue.bad .st{background:var(--red);color:#fff}
+.venue.bad .ic svg{animation:shake .6s}
+@media(max-width:860px){.vs{grid-template-columns:1fr}}
+</style>
+<section class="chap" id="c7"><div class="wrap">
+  <div class="ribbon"><span class="no">CH 7</span><h2>Who holds the keys?</h2></div>
+  <p class="intro">Centralized exchanges (CEX) hold your funds for you. Decentralized ones (DEX) keep them in a smart contract that you control from your own wallet. Pick a bad day and see who feels it.</p>
+  <div class="strip">
+    <article class="panel wide">
+      <div class="row" role="group" aria-label="Scenario" style="margin-bottom:12px">
+        <button class="btn sm cy" data-sc="ok" aria-pressed="true">NORMAL DAY</button>
+        <button class="btn sm cy" data-sc="co" aria-pressed="false">COMPANY GOES BUST</button>
+        <button class="btn sm cy" data-sc="bug" aria-pressed="false">CODE HAS A BUG</button>
+      </div>
+      <div class="vs">
+        <div class="venue" id="v-cex"><h4>CENTRALIZED (CEX)</h4>
+          <div class="ic"><svg viewBox="0 0 90 90"><rect x="8" y="14" width="74" height="66" rx="6" fill="#FF9F0A" stroke="#14121F" stroke-width="5"/><circle cx="45" cy="47" r="16" fill="#fff" stroke="#14121F" stroke-width="5"/><path d="M45 36 V47 L53 52" stroke="#14121F" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M8 80 H82" stroke="#14121F" stroke-width="5"/></svg></div>
+          <span class="st" id="cex-st">FUNDS OK</span>
+          <p id="cex-tx" style="margin:0">The company holds your money and runs the order book. Fast and deep, but you trust the company.</p></div>
+        <div class="venue" id="v-dex"><h4>DECENTRALIZED (DEX)</h4>
+          <div class="ic"><svg viewBox="0 0 90 90"><path d="M12 34 H78 V76 H12Z" fill="#19B5FE" stroke="#14121F" stroke-width="5" stroke-linejoin="round"/><path d="M26 34 V24 A19 19 0 0 1 64 24 V34" fill="none" stroke="#14121F" stroke-width="6"/><circle cx="45" cy="55" r="7" fill="#fff" stroke="#14121F" stroke-width="4"/></svg></div>
+          <span class="st" id="dex-st">FUNDS OK</span>
+          <p id="dex-tx" style="margin:0">Your funds sit in a smart contract, controlled by your wallet. Transparent, but code can have bugs.</p></div>
+      </div>
+    </article>
+    <article class="panel wide">
+      <div class="say r"><span class="char" data-who="owl" data-mood="alarm"></span><div class="bubble">Neither is "safe". Each moves the risk somewhere else. Many countries also restrict some offshore exchanges, so check what is legal and available where <i>you</i> live before signing up.</div></div>
+    </article>
+  </div>
+</div></section>
+
+<!-- ============ CHAPTER 8 ============ -->
+<style>
+#ftx{width:100%;height:auto;background:var(--soft);border:3px solid var(--line);border-radius:8px}
+#ftx text{font:400 16px var(--display);letter-spacing:.3px;fill:#14121F}
+#ftx .lab2{font:700 12px var(--body);letter-spacing:0;fill:var(--text)}
+.stepbar{display:flex;gap:6px;margin:10px 0;flex-wrap:wrap}
+.stepbar i{flex:1 1 40px;height:12px;border:3px solid var(--line);border-radius:99px;background:var(--soft);transition:background .3s}
+.stepbar i.on{background:var(--magenta)}
+.dash{stroke-dasharray:10 8;animation:dash .8s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-18}}
+.stamp{transform-box:fill-box;transform-origin:center;animation:stamp .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes stamp{from{transform:scale(3) rotate(-30deg);opacity:0}to{transform:rotate(-12deg);opacity:1}}
+.scoot{animation:scoot 1s ease-in-out infinite alternate}
+@keyframes scoot{from{transform:translateX(-5px)}to{transform:translateX(5px)}}
+</style>
+<section class="chap" id="c8"><div class="wrap">
+  <div class="ribbon"><span class="no">CH 8</span><h2>The FTX and Alameda story</h2></div>
+  <p class="intro">FTX was a big derivatives exchange. Alameda Research was a trading firm owned by the same founder. Click through what court proceedings later showed went wrong.</p>
+  <div class="strip">
+    <article class="panel wide">
+      <h3 id="ftx-h">STEP 1: THE PROMISE</h3>
+      <svg id="ftx" viewBox="0 0 540 250" role="img" aria-label="Diagram of money flowing between customers, FTX and Alameda">
+        <g id="n-cust"><rect x="8" y="90" width="122" height="70" rx="10" fill="#fff" stroke="#14121F" stroke-width="4"/><text x="69" y="120" text-anchor="middle" style="font-size:15px">CUSTOMERS</text><text x="69" y="142" text-anchor="middle" class="lab2" style="fill:#14121F">deposit money</text></g>
+        <g id="n-ftx"><rect x="215" y="80" width="110" height="90" rx="10" fill="#22C56E" stroke="#14121F" stroke-width="4"/><text x="270" y="118" text-anchor="middle">FTX</text><text x="270" y="140" text-anchor="middle" class="lab2" style="fill:#14121F">the exchange</text></g>
+        <g id="n-ala"><rect x="416" y="90" width="110" height="70" rx="10" fill="#FF9F0A" stroke="#14121F" stroke-width="4"/><text x="471" y="120" text-anchor="middle">ALAMEDA</text><text x="471" y="142" text-anchor="middle" class="lab2" style="fill:#14121F">trading firm</text></g>
+        <g data-s="0,1,2,3,4"><path d="M132 115 H205" style="stroke:var(--text)" stroke-width="5" fill="none" marker-end="url(#ar)"/><circle r="9" fill="#FFD60A" stroke="#14121F" stroke-width="3"><animateMotion dur="1.6s" repeatCount="indefinite" path="M130 115 H205"/></circle></g>
+        <g data-s="0"><text x="170" y="100" text-anchor="middle" class="lab2">"Your money is safe"</text></g>
+        <g data-s="1,2,3"><path d="M327 130 H414" stroke="#FF3B30" stroke-width="6" fill="none" class="dash"/><circle r="9" fill="#FFD60A" stroke="#14121F" stroke-width="3"><animateMotion dur="1.4s" repeatCount="indefinite" path="M330 130 H408"/></circle><text x="370" y="196" text-anchor="middle" class="lab2" style="fill:#FF3B30">customer money moved out</text><path d="M370 134 V182" stroke="#FF3B30" stroke-width="2" stroke-dasharray="3 3" fill="none"/></g>
+        <g data-s="2"><rect x="410" y="28" width="122" height="40" rx="6" fill="#FFD60A" stroke="#14121F" stroke-width="3"/><text x="471" y="45" text-anchor="middle" style="font-size:14px">SPECIAL RULES</text><text x="471" y="61" text-anchor="middle" class="lab2" style="fill:#14121F;font-size:11px">no auto-liquidation</text><path d="M471 70 V88" stroke="#14121F" stroke-width="3"/></g>
+        <g data-s="3"><circle cx="330" cy="38" r="26" fill="#FF2E88" stroke="#14121F" stroke-width="4"/><text x="330" y="45" text-anchor="middle" style="fill:#fff;font-size:19px">FTT</text><path d="M296 46 Q270 54 270 78" style="stroke:var(--text)" stroke-width="3" fill="none" stroke-dasharray="5 4"/><text x="296" y="14" text-anchor="end" class="lab2">FTX made its own token</text><path d="M356 40 Q470 40 471 86" stroke="#FF2E88" stroke-width="4" fill="none" class="dash"/><text x="452" y="18" text-anchor="middle" class="lab2" style="fill:#FF2E88;font-size:11px">posted as collateral</text></g>
+        <g data-s="4"><g class="scoot"><text x="52" y="60" text-anchor="middle" style="font-size:22px;fill:#FF3B30">WITHDRAW!</text><text x="40" y="190" text-anchor="middle" style="font-size:22px;fill:#FF3B30">WITHDRAW!</text><text x="100" y="212" text-anchor="middle" style="font-size:22px;fill:#FF3B30">NOW!!</text></g><text x="270" y="204" text-anchor="middle" class="lab2">Nov 2022: doubts about Alameda's balance sheet start a run</text></g>
+        <g data-s="5"><rect x="215" y="80" width="110" height="90" rx="10" fill="#6B7280" stroke="#14121F" stroke-width="4"/><text x="270" y="116" text-anchor="middle" style="fill:#fff">FTX</text><text x="270" y="140" text-anchor="middle" style="fill:#fff;font-size:14px">VAULT EMPTY</text><g class="stamp"><rect x="190" y="182" width="160" height="36" rx="4" fill="none" stroke="#FF3B30" stroke-width="5"/><text x="270" y="208" text-anchor="middle" style="fill:#FF3B30;font-size:25px">CHAPTER 11</text></g></g>
+        <defs><marker id="ar" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="10" refY="8" orient="auto"><path d="M0 1 L15 8 L0 15Z" style="fill:var(--text)"/></marker></defs>
+      </svg>
+      <div class="stepbar" id="stepbar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="say r"><span class="char" id="ftx-owl" data-who="owl" data-mood="calm"></span><div class="bubble" id="ftx-say">FTX said customer funds were held safely. Customers deposited money and traded perps and futures.</div></div>
+      <div class="row" style="margin-top:12px"><button class="btn sm" id="fprev">◀ BACK</button><button class="btn mg" id="fnext">NEXT ▶</button><span id="fstep" style="font-weight:900"></span></div>
+    </article>
+    <article class="panel">
+      <h3>WHAT HAPPENED NEXT</h3>
+      <p><b>Nov 2023:</b> the founder was convicted of fraud and conspiracy.<br><b>Mar 2024:</b> sentenced to 25 years in prison.</p>
+      <p style="font-size:14px;opacity:.8;margin:0">I have not checked the latest status of customer repayments in the bankruptcy. Look at recent reporting for that.</p>
+    </article>
+    <article class="panel">
+      <h3>LESSONS FOR YOU</h3>
+      <ul style="margin:0;padding-left:20px">
+        <li>On a CEX your balance is an <b>IOU</b>.</li>
+        <li>Safety rules only work if they apply to <b>everyone</b>.</li>
+        <li>An exchange's own token is <b>weak collateral</b>.</li>
+        <li>Keep only trading money on the exchange.</li>
+      </ul>
+    </article>
+  </div>
+</div></section>
+
+<!-- ============ CHAPTER 9 ============ -->
+<style>
+.chk{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.chk label{display:flex;gap:10px;align-items:flex-start;background:var(--soft);border:3px solid var(--line);border-radius:8px;padding:8px 10px;cursor:pointer;transition:background .2s,transform .15s}
+.chk label:hover{transform:translateX(3px)}
+.chk input{width:22px;height:22px;accent-color:var(--magenta);flex:none;margin-top:2px}
+.chk label.done{background:color-mix(in srgb,var(--green) 40%,var(--soft))}
+.meter{height:18px;border:3px solid var(--line);border-radius:99px;background:var(--soft);overflow:hidden;margin:10px 0}
+.meter i{display:block;height:100%;width:0;background:var(--green);transition:width .4s}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.calc label{font-weight:900;display:block}
+.calc input,.calc select{width:100%;font:700 17px var(--body);padding:6px 8px;border:3px solid var(--line);border-radius:6px;background:var(--panel);color:var(--text)}
+.warn{background:var(--red);color:#fff;border:3px solid var(--line);padding:8px 12px;border-radius:8px;margin-top:10px;display:none}
+.okmsg{background:var(--green);color:#14121F;border:3px solid var(--line);padding:8px 12px;border-radius:8px;margin-top:10px}
+</style>
+<section class="chap" id="c9"><div class="wrap">
+  <div class="ribbon"><span class="no">CH 9</span><h2>The survival kit</h2></div>
+  <p class="intro">Most beginners who lose money lose it to size, not to bad predictions. Tick the habits, then size a trade the safe way.</p>
+  <div class="strip">
+    <article class="panel">
+      <h3>BEGINNER CHECKLIST</h3>
+      <div class="meter" aria-hidden="true"><i id="chk-m"></i></div>
+      <ul class="chk" id="chk"></ul>
+    </article>
+    <article class="panel">
+      <h3>POSITION SIZE CALCULATOR</h3>
+      <div class="calc">
+        <div><label for="c-acc">Account ($)</label><input id="c-acc" type="number" min="100" step="100" value="5000"></div>
+        <div><label for="c-risk">Risk per trade (%)</label><input id="c-risk" type="number" min="0.1" max="10" step="0.1" value="1"></div>
+        <div><label for="c-ent">Entry price ($)</label><input id="c-ent" type="number" min="1" step="10" value="3000"></div>
+        <div><label for="c-stop">Stop-loss distance (%)</label><input id="c-stop" type="number" min="0.5" max="50" step="0.5" value="5"></div>
+        <div style="grid-column:1/-1"><label for="c-lev">Leverage you will use</label><select id="c-lev"><option>1</option><option>2</option><option>3</option><option selected>5</option><option>10</option><option>20</option><option>50</option></select></div>
+      </div>
+      <div class="stats" aria-live="polite">
+        <div class="box"><h4>POSITION SIZE</h4><div class="big" id="r-not">-</div><small id="r-units"></small></div>
+        <div class="box"><h4>MARGIN NEEDED</h4><div class="big" id="r-mar">-</div><small>size ÷ leverage</small></div>
+        <div class="box"><h4>MAX LOSS AT STOP</h4><div class="big" id="r-loss">-</div><small>before fees</small></div>
+        <div class="box"><h4>LIQUIDATION AT</h4><div class="big" id="r-liq">-</div><small>from entry, about</small></div>
+      </div>
+      <div id="r-msg"></div>
+      <p style="font-size:14px;margin:10px 0 0;opacity:.85">Size = money you accept losing ÷ stop distance. Leverage only decides how much margin is locked up.</p>
+    </article>
+  </div>
+</div></section>
+
+<!-- ============ CHAPTER 10 ============ -->
+<style>
+.q{display:none}.q.on{display:block}
+.opts{display:grid;gap:10px;margin:12px 0}
+.opt{font:700 18px var(--body);text-align:left;background:var(--soft);color:var(--text);border:3px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;box-shadow:3px 3px 0 var(--shadow);transition:transform .08s}
+.opt:hover:not(:disabled){transform:translate(-1px,-1px)}
+.opt.right{background:var(--green);color:#14121F;animation:hop .4s}
+.opt.wrong{background:var(--red);color:#fff;animation:shake .4s}
+@keyframes hop{50%{transform:translateY(-8px) scale(1.03)}}
+.qn{font:400 20px var(--display);letter-spacing:1px;color:var(--magenta)}
+.qq{font:400 30px/1.1 var(--display);letter-spacing:.5px;margin:4px 0}
+#score{font:400 88px/1 var(--display);color:#fff;-webkit-text-stroke:3px var(--line);paint-order:stroke fill;text-shadow:5px 5px 0 var(--shadow);text-align:center}
+.confetti{position:fixed;top:-20px;width:10px;height:16px;z-index:50;pointer-events:none;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.9}}
+</style>
+<section class="chap" id="c10"><div class="wrap">
+  <div class="ribbon"><span class="no">CH 10</span><h2>Boss level: the quiz</h2></div>
+  <p class="intro">Eight questions. Professor Perp is watching.</p>
+  <div class="strip">
+    <article class="panel wide">
+      <div class="say"><span class="char" id="q-owl" data-who="owl" data-mood="calm"></span><div style="flex:1;min-width:0"><div id="quiz"></div></div></div>
+    </article>
+  </div>
+</div></section>
+
+<style>
+footer{padding:30px 0 60px}
+footer .panel{background:var(--panel);color:var(--text);border-color:var(--yellow)}
+footer p{margin:0;font-size:15px}
+</style>
+<footer><div class="wrap"><div class="panel" style="animation:none"><p><b>Read this.</b> This comic is for education only and is not financial, legal or tax advice. Numbers are simplified and illustrative, and real exchanges differ on fees, margin and liquidation rules. Leveraged derivatives can lose all the money you put in. Never trade money you cannot afford to lose.</p></div></div></footer>
+
+<script>
+(function(){
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var INK="#14121F";
+var ES_STATIC={"DERIVATIVES!": "¡DERIVADOS!", "1 Basics": "1 Básicos", "2 Contracts": "2 Contratos", "3 Leverage": "3 Apalancamiento", "4 Funding": "4 Financiamiento", "5 Exchange": "5 Exchange", "6 Options": "6 Opciones", "7 CEX vs DEX": "7 CEX vs DEX", "8 FTX": "8 FTX", "9 Survival": "9 Supervivencia", "10 Quiz": "10 Quiz", "A BEGINNER'S COMIC": "CÓMIC PARA PRINCIPIANTES", "CRYPTO <em>DERIVATIVES<\/em> EXCHANGES": "EXCHANGES DE <em>DERIVADOS<\/em> CRIPTO", "Leverage, liquidations and the FTX story, in plain English.": "Apalancamiento, liquidaciones y la historia de FTX, en español sencillo.", "Ten short chapters. Drag the sliders, press the buttons and break things safely, because nothing here is real money.": "Diez capítulos cortos. Mueve los controles, presiona los botones y rompe cosas sin riesgo, porque aquí nada es dinero real.", "START READING": "EMPEZAR A LEER", "CH 1": "CAP 1", "What is a derivative?": "¿Qué es un derivado?", "Let's meet Nico, who is new, and Professor Perp, who has seen every market crash since the dinosaurs.": "Conoce a Nico, que es nuevo en esto, y al Profesor Perp, que ha visto cada caída del mercado desde los dinosaurios.", "I want to bet on Bitcoin! Do I have to <b>own<\/b> it?": "¡Quiero apostar por Bitcoin! ¿Tengo que <b>tenerlo<\/b>?", "Nope. A <b>derivative<\/b> is a contract. Its value is <i>derived<\/i> from something else, like Bitcoin's price.": "No. Un <b>derivado<\/b> es un contrato. Su valor se <i>deriva<\/i> de otra cosa, como el precio de Bitcoin.", "THINK OF IT LIKE...": "PIÉNSALO ASÍ...", "Betting on the score of a football match. You don't own the team or the stadium. Your payout just depends on a number.": "Apostar al marcador de un partido de fútbol. No eres dueño del equipo ni del estadio. Lo que ganas solo depende de un número.", "Same idea, but the number is a coin price!": "¡La misma idea, pero el número es el precio de una moneda!", "TRY IT: OWN IT vs HOLD A CONTRACT <small>BTC at $90,000<\/small>": "PRUÉBALO: TENERLO vs TENER UN CONTRATO <small>BTC a $90,000<\/small>", "Bitcoin moves": "Bitcoin se mueve", "OWN 1 BTC": "TENER 1 BTC", "Money tied up: <b>$90,000<\/b>": "Dinero inmovilizado: <b>$90,000<\/b>", "CONTRACT, 10x": "CONTRATO, 10x", "Money tied up: <b>$9,000<\/b> (margin)": "Dinero inmovilizado: <b>$9,000<\/b> (margen)", "Same dollars won or lost, but the contract needs far less cash up front. That is leverage: <b>powerful in both directions<\/b>. Drag below zero to see the pain.": "Los mismos dólares ganados o perdidos, pero el contrato necesita mucho menos efectivo al inicio. Eso es el apalancamiento: <b>poderoso en las dos direcciones<\/b>. Mueve por debajo de cero para ver el dolor.", "WHY DO PEOPLE USE THEM?": "¿POR QUÉ LA GENTE LOS USA?", "SPECULATE": "ESPECULAR", "Bet on a rise or a fall, often with leverage.": "Apostar a una subida o una caída, muchas veces con apalancamiento.", "HEDGE": "PROTEGERSE", "Protect coins you hold from a crash.": "Proteger las monedas que tienes de una caída.", "ARBITRAGE": "ARBITRAJE", "Capture price gaps between markets.": "Aprovechar diferencias de precio entre mercados.", "CH 2": "CAP 2", "Three kinds of contract": "Tres tipos de contrato", "Almost everything on a crypto derivatives exchange is one of these. Tap a card to flip it.": "Casi todo en un exchange de derivados cripto es una de estas. Toca una tarjeta para voltearla.", "DEC": "DIC", "FUTURES": "FUTUROS", "TAP TO FLIP": "TOCA PARA VOLTEAR", "An agreement to buy or sell at a <b>fixed price on a fixed date<\/b>.": "Un acuerdo para comprar o vender a un <b>precio fijo en una fecha fija<\/b>.", "Usually <b>cash-settled<\/b>: nobody ships coins, the exchange just credits or debits the difference.": "Normalmente <b>liquidados en efectivo<\/b>: nadie envía monedas, el exchange solo acredita o debita la diferencia.", "Expires: <b>yes<\/b> (weekly, monthly, quarterly)": "Vence: <b>sí<\/b> (semanal, mensual, trimestral)", "Example: BTC Dec-2026": "Ejemplo: BTC Dic-2026", "PERPS": "PERPS", "PERPETUAL SWAPS": "SWAPS PERPETUOS", "Like a future that <b>never expires<\/b>. Hold for minutes or months.": "Como un futuro que <b>nunca vence<\/b>. Mantenlo por minutos o por meses.", "A <b>funding rate<\/b> keeps the price glued to the real spot price. See Chapter 4.": "Una <b>tasa de financiamiento<\/b> mantiene el precio pegado al precio spot real. Ve el Capítulo 4.", "Expires: <b>never<\/b>": "Vence: <b>nunca<\/b>", "The most traded crypto derivative": "El derivado cripto más operado", "CALL": "CALL", "OPTIONS": "OPCIONES", "The <b>right, not the duty<\/b>, to buy (call) or sell (put) at a set price.": "El <b>derecho, no la obligación<\/b>, de comprar (call) o vender (put) a un precio fijado.", "You pay a <b>premium<\/b> up front. As a buyer, that premium is the most you can lose.": "Pagas una <b>prima<\/b> por adelantado. Como comprador, esa prima es lo máximo que puedes perder.", "Expires: <b>yes<\/b>": "Vence: <b>sí<\/b>", "Trickier. Learn last.": "Más complicadas. Aprende al final.", "<b>Pro tip:<\/b> <b>Linear<\/b> contracts use stablecoins as collateral, so profit and loss are in dollars. <b>Inverse<\/b> contracts use the coin itself, so your collateral also moves with the market. Start with linear.": "<b>Consejo:<\/b> los contratos <b>lineales<\/b> usan stablecoins como colateral, así que la ganancia y la pérdida son en dólares. Los <b>inversos<\/b> usan la moneda misma, así que tu colateral también se mueve con el mercado. Empieza con los lineales.", "CH 3": "CAP 3", "Leverage and liquidation": "Apalancamiento y liquidación", "Margin is the cash you put down. Leverage is how many times bigger your position is than that cash. Play with the lab below. Ether starts at $3,000 and you post $500.": "El margen es el efectivo que pones. El apalancamiento es cuántas veces más grande es tu posición que ese efectivo. Juega con el laboratorio de abajo. Ether empieza en $3,000 y tú pones $500.", "THE LEVERAGE LAB <small>simplified, no fees<\/small>": "EL LABORATORIO DE APALANCAMIENTO <small>simplificado, sin comisiones<\/small>", "LONG (bet on up)": "LARGO (apuesta a que sube)", "SHORT (bet on down)": "CORTO (apuesta a que baja)", "Leverage": "Apalancamiento", "Ether price moves": "El precio de Ether se mueve", "RUN THE MARKET": "CORRER EL MERCADO", "RESET": "REINICIAR", "POSITION SIZE": "TAMAÑO DE POSICIÓN", "your $500 x leverage": "tus $500 x apalancamiento", "PROFIT / LOSS": "GANANCIA / PÉRDIDA", "LIQUIDATION PRICE": "PRECIO DE LIQUIDACIÓN", "PRICE NOW": "PRECIO ACTUAL", "entry $3,000": "entrada $3,000", "<b>Liquidation<\/b> means the exchange force-closes you when your margin is nearly gone. Rule of thumb: distance to liquidation is about <b>100% ÷ leverage<\/b>.": "<b>Liquidación<\/b> significa que el exchange te cierra a la fuerza cuando tu margen casi se acaba. Regla práctica: la distancia a la liquidación es de unos <b>100% ÷ apalancamiento<\/b>.", "At 50x, a 2% wiggle wipes me out?!": "¿¡Con 50x, un movimiento de 2% me deja en cero!?", "Yes. That is normal noise in crypto. Real exchanges liquidate a bit sooner because they require a <b>maintenance margin<\/b> buffer, which is why the lab says $2,415 for 5x, not $2,400.": "Sí. Es ruido normal en cripto. Los exchanges reales liquidan un poco antes porque exigen un colchón de <b>margen de mantenimiento<\/b>, por eso el laboratorio dice $2,415 para 5x y no $2,400.", "CH 4": "CAP 4", "Funding: the tug of war": "Financiamiento: el tira y afloja", "A perpetual contract has no expiry date to pull its price back to reality. So every few hours one side pays the other. Slide the crowd and watch the coins move.": "Un contrato perpetuo no tiene fecha de vencimiento que lo jale de regreso a la realidad. Así que cada pocas horas un lado le paga al otro. Mueve a la multitud y mira cómo se mueven las monedas.", "FUNDING MACHINE <small>simplified<\/small>": "MÁQUINA DE FINANCIAMIENTO <small>simplificado<\/small>", "Who is crowded?": "¿Quién está saturado?", "more shorts": "más cortos", "more longs": "más largos", "LONGS<small>bet up<\/small>": "LARGOS<small>apuestan a la alza<\/small>", "SHORTS<small>bet down<\/small>": "CORTOS<small>apuestan a la baja<\/small>", "SPOT PRICE": "PRECIO SPOT", "PERP PRICE": "PRECIO DEL PERP", "Funding rate:": "Tasa de financiamiento:", "per 8 hours": "cada 8 horas", "On a <b>$10,000<\/b> long:": "En un largo de <b>$10,000<\/b>:", "So holding a leveraged long can cost money even if the price does not move?": "¿Entonces mantener un largo apalancado puede costar dinero aunque el precio no se mueva?", "Exactly. At 0.01% per 8 hours on a $10,000 position that is $3 a day, about <b>11% a year<\/b> on the position. With 10x leverage that is <b>109% of your margin a year<\/b>. Funding is traders paying each other, not a fee to the exchange.": "Exacto. Con 0.01% cada 8 horas en una posición de $10,000 son $3 al día, cerca de <b>11% al año<\/b> sobre la posición. Con apalancamiento de 10x son <b>109% de tu margen al año<\/b>. El financiamiento es entre traders, no una comisión para el exchange.", "CH 5": "CAP 5", "Inside the exchange": "Por dentro del exchange", "An exchange is a robot referee. Send a market order and follow it through the machine, then see what it does to the order book.": "Un exchange es un árbitro robot. Envía una orden de mercado, síguela por la máquina y mira qué le hace al libro de órdenes.", "SEND AN ORDER <small>Ether perp, illustrative numbers<\/small>": "ENVÍA UNA ORDEN <small>perp de Ether, números ilustrativos<\/small>", "TRADER<small>you<\/small>": "TRADER<small>tú<\/small>", "GATEWAY<small>login ok?<\/small>": "GATEWAY<small>¿sesión ok?<\/small>", "RISK ENGINE<small>enough margin?<\/small>": "MOTOR DE RIESGO<small>¿margen suficiente?<\/small>", "MATCHING<small>find sellers<\/small>": "EMPAREJAMIENTO<small>busca vendedores<\/small>", "SETTLEMENT<small>update balances<\/small>": "CIERRE<small>actualiza saldos<\/small>", "Buy size": "Tamaño de compra", "MARKET BUY": "COMPRA A MERCADO", "RESET BOOK": "REINICIAR LIBRO", "AVG FILL": "PRECIO PROMEDIO", "SLIPPAGE": "DESLIZAMIENTO", "vs best ask": "vs mejor precio de venta", "TAKER FEE": "COMISIÓN TAKER", "0.05% of size": "0.05% del tamaño", "FILLED": "EJECUTADO", "<span class=\"live\"><\/span>ORDER BOOK": "<span class=\"live\"><\/span>LIBRO DE ÓRDENES", "<b>Bids<\/b> are buyers. <b>Asks<\/b> are sellers. A <b>market order<\/b> grabs the cheapest asks first and keeps climbing until it is full. Big orders in a thin book get worse prices. That gap is <b>slippage<\/b>.": "<b>Bids<\/b> son compradores. <b>Asks<\/b> son vendedores. Una <b>orden de mercado<\/b> toma primero los asks más baratos y sigue subiendo hasta llenarse. Las órdenes grandes en un libro delgado consiguen peores precios. Esa diferencia es el <b>deslizamiento<\/b> (slippage).", "What if I wait with a <b>limit order<\/b> instead?": "¿Y si espero con una <b>orden límite<\/b>?", "Then you sit in the book as a <b>maker<\/b> and pay a smaller fee. Market orders are <b>takers<\/b>. Fast costs more.": "Entonces te quedas en el libro como <b>maker<\/b> y pagas una comisión menor. Las órdenes de mercado son <b>takers<\/b>. Lo rápido cuesta más.", "THE SAFETY CREW (always running)": "EL EQUIPO DE SEGURIDAD (siempre activo)", "MARK PRICE": "PRECIO DE REFERENCIA", "An average across several exchanges. Liquidations use it, so nobody can fake a crash on one venue.": "Un promedio entre varios exchanges. Las liquidaciones lo usan, así nadie puede fingir una caída en una sola plataforma.", "LIQUIDATION ENGINE": "MOTOR DE LIQUIDACIÓN", "Closes positions before they lose more than their margin.": "Cierra posiciones antes de que pierdan más que su margen.", "INSURANCE FUND": "FONDO DE SEGURO", "A reserve that covers losses a liquidation could not. If it runs out, profitable traders can be force-closed (ADL).": "Una reserva que cubre pérdidas que una liquidación no pudo cubrir. Si se agota, se puede cerrar a la fuerza a traders con ganancias (ADL).", "CH 6": "CAP 6", "Options: a ticket, not a bet": "Opciones: un boleto, no una apuesta", "An option buyer can only lose the ticket price. Strike is $100, the premium is $2, and you pick where the price lands at expiry.": "Quien compra una opción solo puede perder el precio del boleto. El strike es $100, la prima es $2 y tú eliges dónde cae el precio al vencimiento.", "CALL (bet on up)": "CALL (apuesta a que sube)", "PUT (bet on down)": "PUT (apuesta a que baja)", "Price at expiry": "Precio al vencimiento", "OPTION WORTH": "VALOR DE LA OPCIÓN", "YOUR PROFIT": "TU GANANCIA", "Break-even is the strike plus the premium for a call, or minus it for a put. Compare with Chapter 3: a leveraged short can be <b>liquidated<\/b>. A bought option cannot lose more than its price.": "El punto de equilibrio es el strike más la prima en un call, o menos la prima en un put. Compara con el Capítulo 3: un corto apalancado puede ser <b>liquidado<\/b>. Una opción comprada no puede perder más que su precio.", "CH 7": "CAP 7", "Who holds the keys?": "¿Quién tiene las llaves?", "Centralized exchanges (CEX) hold your funds for you. Decentralized ones (DEX) keep them in a smart contract that you control from your own wallet. Pick a bad day and see who feels it.": "Los exchanges centralizados (CEX) guardan tus fondos por ti. Los descentralizados (DEX) los mantienen en un contrato inteligente que tú controlas desde tu propia wallet. Elige un mal día y mira quién lo sufre.", "NORMAL DAY": "DÍA NORMAL", "COMPANY GOES BUST": "LA EMPRESA QUIEBRA", "CODE HAS A BUG": "EL CÓDIGO TIENE UN ERROR", "CENTRALIZED (CEX)": "CENTRALIZADO (CEX)", "DECENTRALIZED (DEX)": "DESCENTRALIZADO (DEX)", "Neither is \"safe\". Each moves the risk somewhere else. Many countries also restrict some offshore exchanges, so check what is legal and available where <i>you<\/i> live before signing up.": "Ninguno es \"seguro\". Cada uno mueve el riesgo a otro lugar. Además, muchos países restringen algunos exchanges extranjeros, así que revisa qué es legal y está disponible donde <i>tú<\/i> vives antes de registrarte.", "CH 8": "CAP 8", "The FTX and Alameda story": "La historia de FTX y Alameda", "FTX was a big derivatives exchange. Alameda Research was a trading firm owned by the same founder. Click through what court proceedings later showed went wrong.": "FTX era un gran exchange de derivados. Alameda Research era una firma de trading del mismo fundador. Avanza para ver lo que el juicio mostró después que salió mal.", "CUSTOMERS": "CLIENTES", "deposit money": "depositan dinero", "FTX": "FTX", "the exchange": "el exchange", "ALAMEDA": "ALAMEDA", "trading firm": "firma de trading", "\"Your money is safe\"": "\"Tu dinero está seguro\"", "customer money moved out": "dinero de clientes sacado", "SPECIAL RULES": "REGLAS ESPECIALES", "no auto-liquidation": "sin autoliquidación", "FTT": "FTT", "FTX made its own token": "FTX creó su propio token", "posted as collateral": "puesto como colateral", "WITHDRAW!": "¡RETIRA!", "NOW!!": "¡¡YA!!", "Nov 2022: doubts about Alameda's balance sheet start a run": "Nov 2022: las dudas sobre el balance de Alameda desatan una corrida", "VAULT EMPTY": "BÓVEDA VACÍA", "CHAPTER 11": "CAPÍTULO 11", "◀ BACK": "◀ ATRÁS", "NEXT ▶": "SIGUIENTE ▶", "WHAT HAPPENED NEXT": "LO QUE PASÓ DESPUÉS", "<b>Nov 2023:<\/b> the founder was convicted of fraud and conspiracy.<br><b>Mar 2024:<\/b> sentenced to 25 years in prison.": "<b>Nov 2023:<\/b> el fundador fue declarado culpable de fraude y conspiración.<br><b>Mar 2024:<\/b> sentenciado a 25 años de prisión.", "I have not checked the latest status of customer repayments in the bankruptcy. Look at recent reporting for that.": "No he verificado el estado más reciente de los pagos a clientes en la quiebra. Busca noticias recientes para eso.", "LESSONS FOR YOU": "LECCIONES PARA TI", "On a CEX your balance is an <b>IOU<\/b>.": "En un CEX tu saldo es un <b>pagaré<\/b> (IOU).", "Safety rules only work if they apply to <b>everyone<\/b>.": "Las reglas de seguridad solo funcionan si se aplican a <b>todos<\/b>.", "An exchange's own token is <b>weak collateral<\/b>.": "El token propio de un exchange es un <b>colateral débil<\/b>.", "Keep only trading money on the exchange.": "Deja en el exchange solo el dinero con el que operas.", "CH 9": "CAP 9", "The survival kit": "El kit de supervivencia", "Most beginners who lose money lose it to size, not to bad predictions. Tick the habits, then size a trade the safe way.": "La mayoría de los principiantes que pierden dinero lo pierden por el tamaño, no por malas predicciones. Marca los hábitos y luego calcula una operación de forma segura.", "BEGINNER CHECKLIST": "LISTA PARA PRINCIPIANTES", "POSITION SIZE CALCULATOR": "CALCULADORA DE TAMAÑO DE POSICIÓN", "Account ($)": "Cuenta ($)", "Risk per trade (%)": "Riesgo por operación (%)", "Entry price ($)": "Precio de entrada ($)", "Stop-loss distance (%)": "Distancia del stop-loss (%)", "Leverage you will use": "Apalancamiento que usarás", "MARGIN NEEDED": "MARGEN NECESARIO", "size ÷ leverage": "tamaño ÷ apalancamiento", "MAX LOSS AT STOP": "PÉRDIDA MÁX. EN EL STOP", "before fees": "antes de comisiones", "LIQUIDATION AT": "LIQUIDACIÓN A", "from entry, about": "desde la entrada, aprox.", "<b>Stop comes first.<\/b> Your stop (5%) sits inside the liquidation distance (19.5%), so the loss is about $50 plus fees.": "<b>El stop llega primero.<\/b>", "Size = money you accept losing ÷ stop distance. Leverage only decides how much margin is locked up.": "Tamaño = dinero que aceptas perder ÷ distancia al stop. El apalancamiento solo decide cuánto margen queda bloqueado.", "CH 10": "CAP 10", "Boss level: the quiz": "Nivel jefe: el quiz", "Eight questions. Professor Perp is watching.": "Ocho preguntas. El Profesor Perp te está viendo.", "<b>Read this.<\/b> This comic is for education only and is not financial, legal or tax advice. Numbers are simplified and illustrative, and real exchanges differ on fees, margin and liquidation rules. Leveraged derivatives can lose all the money you put in. Never trade money you cannot afford to lose.": "<b>Lee esto.<\/b> Este cómic es solo educativo y no es asesoría financiera, legal ni fiscal. Los números son simplificados e ilustrativos, y los exchanges reales cambian en comisiones, margen y reglas de liquidación. Los derivados apalancados pueden perder todo el dinero que pongas. Nunca operes con dinero que no puedas perder.", "@Chapters": "@Capítulos", "@Bitcoin price move percent": "@Movimiento porcentual del precio de Bitcoin", "@Futures card, tap to flip": "@Tarjeta de futuros, toca para voltear", "@Perpetual swaps card, tap to flip": "@Tarjeta de swaps perpetuos, toca para voltear", "@Options card, tap to flip": "@Tarjeta de opciones, toca para voltear", "@Position direction": "@Dirección de la posición", "@Leverage multiplier": "@Multiplicador de apalancamiento", "@Ether price move percent": "@Movimiento porcentual del precio de Ether", "@Price gauge showing entry, current price and liquidation line": "@Medidor de precio con entrada, precio actual y línea de liquidación", "@Simulated price path": "@Trayectoria de precio simulada", "@Crowd balance from too many shorts to too many longs": "@Balance de la multitud, de demasiados cortos a demasiados largos", "@Order pipeline": "@Recorrido de la orden", "@Order size in ETH": "@Tamaño de la orden en ETH", "@Order book": "@Libro de órdenes", "@Option type": "@Tipo de opción", "@Price at expiry": "@Precio al vencimiento", "@Option profit chart": "@Gráfico de ganancia de la opción", "@Scenario": "@Escenario", "@Diagram of money flowing between customers, FTX and Alameda": "@Diagrama del flujo de dinero entre clientes, FTX y Alameda"};
+
+/* ---------- language ---------- */
+var LANG="en";
+(function(){
+  var nav=(navigator.language||"").toLowerCase().indexOf("es")===0;
+  try{var sv=localStorage.getItem("cdc-lang");if(sv==="es"||sv==="en"){LANG=sv;return}}catch(e){}
+  if(nav)LANG="es";
+})();
+function T(en,es){return LANG==="es"?es:en}
+var hooks=[];
+function onLang(f){hooks.push(f)}
+
+function fmt$(n,d){d=d||0;var s=Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});return (n<0?"-$":"$")+s}
+function sgn$(n,d){return (n>0?"+":"")+fmt$(n,d)}
+function pct(n,d){d=d==null?1:d;return (n>0?"+":"")+n.toFixed(d)+"%"}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function cls(el,c,on){el.classList.toggle(c,!!on)}
+
+/* ---------- characters ---------- */
+function nico(m){
+  var f='<ellipse cx="60" cy="138" rx="40" ry="5" fill="rgba(0,0,0,.18)"/>'+
+  '<path d="M20 140 Q20 102 60 98 Q100 102 100 140Z" fill="#19B5FE" stroke="'+INK+'" stroke-width="4" stroke-linejoin="round"/><path d="M50 100 L50 118 M70 100 L70 118" stroke="'+INK+'" stroke-width="3" stroke-linecap="round"/>'+
+  '<circle cx="60" cy="62" r="34" fill="#F4C28B" stroke="'+INK+'" stroke-width="4"/>'+
+  '<path d="M27 54 L20 28 L40 40 L47 16 L60 38 L75 14 L81 40 L100 26 L93 54 Q60 30 27 54Z" fill="'+INK+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>';
+  var face={
+   happy:'<circle cx="47" cy="63" r="4.5" fill="'+INK+'"/><circle cx="73" cy="63" r="4.5" fill="'+INK+'"/><path d="M45 77 Q60 92 75 77Z" fill="#fff" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>',
+   rich:'<circle cx="46" cy="62" r="9" fill="#22C56E" stroke="'+INK+'" stroke-width="3"/><circle cx="74" cy="62" r="9" fill="#22C56E" stroke="'+INK+'" stroke-width="3"/><text x="46" y="67" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="14" fill="#fff">$</text><text x="74" y="67" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="14" fill="#fff">$</text><path d="M42 76 Q60 96 78 76Z" fill="#fff" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>',
+   worried:'<circle cx="47" cy="64" r="4.5" fill="'+INK+'"/><circle cx="73" cy="64" r="4.5" fill="'+INK+'"/><path d="M38 52 L53 57 M82 52 L67 57" stroke="'+INK+'" stroke-width="3.5" stroke-linecap="round"/><path d="M47 83 Q53 76 60 83 T73 83" fill="none" stroke="'+INK+'" stroke-width="3.5" stroke-linecap="round"/><path d="M92 46 Q98 56 92 60 Q86 56 92 46Z" fill="#19B5FE" stroke="'+INK+'" stroke-width="2.5"/>',
+   shocked:'<circle cx="47" cy="62" r="9" fill="#fff" stroke="'+INK+'" stroke-width="3"/><circle cx="73" cy="62" r="9" fill="#fff" stroke="'+INK+'" stroke-width="3"/><circle cx="47" cy="62" r="2.5" fill="'+INK+'"/><circle cx="73" cy="62" r="2.5" fill="'+INK+'"/><path d="M36 46 L54 50 M84 46 L66 50" stroke="'+INK+'" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="60" cy="84" rx="7" ry="9" fill="'+INK+'"/>',
+   dead:'<path d="M40 56 L54 70 M54 56 L40 70 M66 56 L80 70 M80 56 L66 70" stroke="'+INK+'" stroke-width="4" stroke-linecap="round"/><path d="M46 80 H74" stroke="'+INK+'" stroke-width="4" stroke-linecap="round"/><path d="M62 80 Q62 94 70 90 Q72 82 70 80Z" fill="#FF2E88" stroke="'+INK+'" stroke-width="2.5"/>'
+  };
+  return '<svg viewBox="0 0 120 145" aria-hidden="true" focusable="false">'+f+(face[m]||face.happy)+'</svg>';
+}
+function owl(m){
+  var eyes={
+   calm:'<circle cx="46" cy="64" r="14" fill="#fff" stroke="'+INK+'" stroke-width="4.5"/><circle cx="76" cy="64" r="14" fill="#fff" stroke="'+INK+'" stroke-width="4.5"/><circle cx="48" cy="65" r="5.5" fill="'+INK+'"/><circle cx="74" cy="65" r="5.5" fill="'+INK+'"/>',
+   proud:'<circle cx="46" cy="64" r="14" fill="#fff" stroke="'+INK+'" stroke-width="4.5"/><circle cx="76" cy="64" r="14" fill="#fff" stroke="'+INK+'" stroke-width="4.5"/><path d="M38 66 Q46 56 54 66 M68 66 Q76 56 84 66" fill="none" stroke="'+INK+'" stroke-width="4" stroke-linecap="round"/>',
+   alarm:'<circle cx="46" cy="64" r="15" fill="#fff" stroke="'+INK+'" stroke-width="4.5"/><circle cx="76" cy="64" r="15" fill="#fff" stroke="'+INK+'" stroke-width="4.5"/><circle cx="46" cy="64" r="2.5" fill="'+INK+'"/><circle cx="76" cy="64" r="2.5" fill="'+INK+'"/><path d="M32 42 L54 48 M90 42 L68 48" stroke="'+INK+'" stroke-width="4" stroke-linecap="round"/>'
+  };
+  return '<svg viewBox="0 0 120 145" aria-hidden="true" focusable="false"><ellipse cx="60" cy="139" rx="40" ry="5" fill="rgba(0,0,0,.18)"/>'+
+  '<ellipse cx="60" cy="96" rx="38" ry="42" fill="#8B5E3C" stroke="'+INK+'" stroke-width="4"/><ellipse cx="60" cy="106" rx="23" ry="28" fill="#E8C9A0" stroke="'+INK+'" stroke-width="3"/>'+
+  '<path d="M26 60 L22 36 L44 48Z M94 60 L98 36 L76 48Z" fill="#8B5E3C" stroke="'+INK+'" stroke-width="4" stroke-linejoin="round"/>'+
+  '<path d="M26 40 L60 28 L94 40 L60 52Z" fill="'+INK+'"/><path d="M90 42 V58" stroke="#FF2E88" stroke-width="3"/><circle cx="90" cy="60" r="3" fill="#FF2E88"/>'+
+  (eyes[m]||eyes.calm)+'<path d="M53 76 L67 76 L60 90Z" fill="#FF9F0A" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>'+
+  '<path d="M48 108 L60 114 L48 122Z M72 108 L60 114 L72 122Z" fill="#FF2E88" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/><circle cx="60" cy="114" r="4" fill="#FF2E88" stroke="'+INK+'" stroke-width="3"/>'+
+  '<path d="M24 92 Q16 112 30 126" fill="#6E4527" stroke="'+INK+'" stroke-width="4"/><path d="M96 92 Q104 112 90 126" fill="#6E4527" stroke="'+INK+'" stroke-width="4"/></svg>';
+}
+function setChar(el,mood){el.dataset.mood=mood;el.innerHTML=el.dataset.who==="nico"?nico(mood):owl(mood)}
+$$(".char").forEach(function(el){setChar(el,el.dataset.mood)});
+
+function burst(text,fill,w){
+  var pts=[],n=22,cx=100,cy=80;
+  for(var i=0;i<n*2;i++){var r=i%2?44:78,a=Math.PI*i/n;pts.push((cx+Math.cos(a)*r*1.25).toFixed(1)+","+(cy+Math.sin(a)*r).toFixed(1))}
+  var fs=w||40;
+  return '<svg viewBox="0 0 200 160"><polygon points="'+pts.join(" ")+'" fill="'+fill+'" stroke="'+INK+'" stroke-width="5" stroke-linejoin="round"/><text x="100" y="92" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="'+fs+'" textLength="'+Math.round(text.length*fs*0.56)+'" lengthAdjust="spacingAndGlyphs" fill="#fff" stroke="'+INK+'" stroke-width="3" paint-order="stroke" letter-spacing="1">'+text+'</text></svg>';
+}
+(function(){var g=$("#sunburst"),s="",n=16;for(var i=0;i<n;i++){var a0=2*Math.PI*i/n,a1=a0+Math.PI/n;s+='<path d="M100 100 L'+(100+Math.cos(a0)*100).toFixed(1)+' '+(100+Math.sin(a0)*100).toFixed(1)+' L'+(100+Math.cos(a1)*100).toFixed(1)+' '+(100+Math.sin(a1)*100).toFixed(1)+'Z" fill="'+(i%2?"#FF2E88":"#19B5FE")+'" opacity=".55"/>'}g.innerHTML=s})();
+
+/* ---------- static text translation ---------- */
+var DYN={};("own-move-v own-a own-b own-a2 own-b2 lev-v mv-v s-size s-pnl s-roe s-liq s-liqd s-px run-msg crowd-v f-perp f-rate f-day f-title f-yr f-say osz-v pipe-msg o-avg o-avg2 o-slip o-fee o-fill o-fill2 opx-v op-val op-pnl op-note cex-st dex-st cex-tx dex-tx ftx-h ftx-say fstep r-not r-units r-mar r-loss r-liq r-msg chk-m quiz book gauge path opt liqpow trk stepbar").split(" ").forEach(function(k){DYN[k]=1});
+var INLINE={b:1,i:1,small:1,em:1,strong:1,br:1,span:1};
+function collect(){
+  var out=[];
+  $$("body *").forEach(function(e){
+    var tn=e.tagName.toLowerCase();
+    if(tn==="script"||tn==="style")return;
+    if(e.closest(".char,[data-nox],#quiz,#chk,#book,#gauge,#path,#opt,#trk,#liqpow,#stepbar,#r-msg"))return;
+    if(e.id&&DYN[e.id])return;
+    if(tn==="option"||!/[A-Za-z]{2,}/.test(e.textContent))return;
+    var has=false;
+    for(var k=0;k<e.childNodes.length;k++){var n=e.childNodes[k];if(n.nodeType===3&&n.nodeValue.trim()){has=true;break}}
+    if(!has)return;
+    var ok=true;
+    $$("*",e).forEach(function(c){if(!INLINE[c.tagName.toLowerCase()]||(c.id&&DYN[c.id]))ok=false});
+    if(ok)out.push(e);
+  });
+  return out.filter(function(e){return !out.some(function(o){return o!==e&&o.contains(e)})});
+}
+var tr=[];
+function prep(){
+  collect().forEach(function(e){var k=e.innerHTML.trim();if(Object.prototype.hasOwnProperty.call(ES_STATIC,k)){tr.push({e:e,en:e.innerHTML,es:ES_STATIC[k]})}});
+  $$("[aria-label]").forEach(function(e){if(e.closest("[data-nox]")&&e.getAttribute("data-nox")!==null)return;var k="@"+e.getAttribute("aria-label");if(Object.prototype.hasOwnProperty.call(ES_STATIC,k)){tr.push({e:e,attr:"aria-label",en:e.getAttribute("aria-label"),es:ES_STATIC[k]})}});
+}
+function applyStatic(){
+  tr.forEach(function(t){var v=LANG==="es"?t.es:t.en;if(t.attr)t.e.setAttribute(t.attr,v);else t.e.innerHTML=v});
+  document.documentElement.lang=LANG;
+  document.title=T("Crypto derivatives comic","Cómic de derivados cripto");
+  $$(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===LANG)});
+}
+window.__cdc={collect:collect,keys:function(){return collect().map(function(e){return e.innerHTML.trim()}).concat($$("[aria-label]").filter(function(e){return !e.closest("[data-nox]")}).map(function(e){return "@"+e.getAttribute("aria-label")}))}};
+function setLang(l){
+  LANG=l;try{localStorage.setItem("cdc-lang",l)}catch(e){}
+  applyStatic();hooks.forEach(function(f){f()});
+}
+$$(".lang button").forEach(function(b){b.addEventListener("click",function(){setLang(b.dataset.l)})});
+
+/* ---------- scroll: progress, nav, pop-in ---------- */
+var prog=$("#prog");
+function onScroll(){var h=document.documentElement;var p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);prog.style.width=(clamp(p,0,1)*100)+"%"}
+window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+if("IntersectionObserver" in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.15});
+  $$(".panel").forEach(function(p){io.observe(p)});
+  var navs=$$(".top-in a");
+  var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){navs.forEach(function(a){cls(a,"on",a.getAttribute("href")==="#"+e.target.id)})}})},{rootMargin:"-45% 0px -50% 0px"});
+  $$(".chap").forEach(function(c){io2.observe(c)});
+}
+
+/* ---------- ch1 ---------- */
+(function(){
+  var s=$("#own-move");
+  function r(){
+    var m=+s.value;$("#own-move-v").textContent=pct(m,1);
+    var d=90000*m/100;
+    var a=$("#own-a"),b=$("#own-b");
+    a.textContent=sgn$(d);b.textContent=sgn$(d);
+    a.className="big "+(d>0?"pos":d<0?"neg":"");b.className=a.className;
+    $("#own-a2").textContent=T("Return: ","Retorno: ")+pct(m,1);
+    $("#own-b2").textContent=T("Return: ","Retorno: ")+pct(m*10,0);
+  }
+  s.addEventListener("input",r);r();onLang(r);
+})();
+
+/* ---------- ch2 flip ---------- */
+$$(".flip").forEach(function(b){b.addEventListener("click",function(){b.classList.toggle("on")})});
+
+/* ---------- ch3 leverage lab ---------- */
+(function(){
+  var S={dir:1,lev:5,move:0,margin:500,entry:3000,running:false,path:[0],wasLiq:false,msg:function(){return T("Press RUN THE MARKET to watch a random day of crypto trading hit your position.","Presiona CORRER EL MERCADO para ver cómo un día aleatorio de trading cripto golpea tu posición.")}};
+  var lev=$("#lev"),mv=$("#mv"),char=$("#lev-char"),pow=$("#liqpow");
+  function setPow(){pow.innerHTML=burst(T("LIQUIDATED!","¡LIQUIDADO!"),"#FF3B30",27)}
+  setPow();
+  function calc(){
+    var n=S.margin*S.lev,lm=1/S.lev-0.005,m=S.move/100*S.dir;
+    var liq=m<=-lm+1e-9;
+    var pnl=liq?-S.margin:n*m;
+    return{n:n,lm:lm,liq:liq,pnl:pnl,roe:pnl/S.margin*100,lp:S.entry*(1-S.dir*lm)};
+  }
+  var DOM_LO=S.entry*.65,DOM_HI=S.entry*1.35;
+  function y(p){return 16+(DOM_HI-p)/(DOM_HI-DOM_LO)*268}
+  function gauge(c){
+    var px=S.entry*(1+S.move/100),g="";
+    var lp=c.lp,lpIn=lp>DOM_LO&&lp<DOM_HI;
+    if(S.dir===1){var yy=lpIn?y(lp):300;g+='<rect x="0" y="'+yy+'" width="150" height="'+(300-yy)+'" fill="#FF3B30" opacity=".28"/>'}
+    else{var yy2=lpIn?y(lp):0;g+='<rect x="0" y="0" width="150" height="'+yy2+'" fill="#FF3B30" opacity=".28"/>'}
+    g+='<line x1="46" y1="16" x2="46" y2="284" stroke="#8F8AB5" stroke-width="3"/>';
+    g+='<line x1="30" y1="'+y(S.entry)+'" x2="146" y2="'+y(S.entry)+'" stroke="#6B7280" stroke-width="2" stroke-dasharray="4 4"/><text x="148" y="'+(y(S.entry)-4)+'" text-anchor="end">'+T("entry","entrada")+' $3,000</text>';
+    if(lpIn)g+='<line x1="30" y1="'+y(lp)+'" x2="146" y2="'+y(lp)+'" stroke="#FF3B30" stroke-width="4"/><text x="148" y="'+(y(lp)+(S.dir===1?15:-5))+'" text-anchor="end" style="fill:#FF3B30">'+T("liquidation","liquidación")+' '+fmt$(lp)+'</text>';
+    else g+='<text x="148" y="'+(S.dir===1?292:12)+'" text-anchor="end" style="fill:#FF3B30">'+T("liquidation","liquidación")+' '+fmt$(lp)+' '+T("(off chart)","(fuera del gráfico)")+'</text>';
+    var py=y(clamp(px,DOM_LO+1,DOM_HI-1));
+    g+='<polygon points="30,'+py+' 42,'+(py-8)+' 42,'+(py+8)+'" fill="'+(c.liq?"#FF3B30":"#FF2E88")+'" stroke="'+INK+'" stroke-width="2.5"/><circle cx="46" cy="'+py+'" r="7" fill="'+(c.liq?"#FF3B30":"#FFD60A")+'" stroke="'+INK+'" stroke-width="3"/><text x="56" y="'+(py+4)+'" style="font-weight:900;font-size:13px">'+fmt$(px)+'</text>';
+    $("#gauge").innerHTML=g;
+  }
+  function pathDraw(c){
+    var X=function(i){return 8+i*(304/120)},Y=function(m){return 70-clamp(m,-30,30)*2.15};
+    var g='<line x1="8" x2="312" y1="70" y2="70" stroke="#6B7280" stroke-dasharray="4 4"/><text x="10" y="12">+30%</text><text x="10" y="134">-30%</text>';
+    var lm=-S.dir*c.lm*100;
+    if(Math.abs(lm)<=30)g+='<line x1="8" x2="312" y1="'+Y(lm)+'" y2="'+Y(lm)+'" stroke="#FF3B30" stroke-width="3"/><text x="312" y="'+(Y(lm)+(lm<0?13:-4))+'" text-anchor="end" style="fill:#FF3B30">'+T("liquidation","liquidación")+'</text>';
+    if(S.path.length>1){
+      g+='<polyline fill="none" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round" points="'+S.path.map(function(v,i){return X(i).toFixed(1)+","+Y(v).toFixed(1)}).join(" ")+'"/>';
+      var li=S.path.length-1;g+='<circle cx="'+X(li)+'" cy="'+Y(S.path[li])+'" r="5.5" fill="'+(c.liq?"#FF3B30":"#FF2E88")+'" stroke="'+INK+'" stroke-width="2.5"/>';
+    }else g+='<text x="160" y="76" text-anchor="middle" style="opacity:.6">'+T("press RUN THE MARKET","presiona CORRER EL MERCADO")+'</text>';
+    $("#path").innerHTML=g;
+  }
+  function render(){
+    var c=calc();
+    $("#lev-v").textContent=S.lev+"x";$("#mv-v").textContent=pct(S.move,1);
+    $("#s-size").textContent=fmt$(c.n);
+    var p=$("#s-pnl");p.textContent=sgn$(c.pnl);p.className="big "+(c.pnl>0?"pos":c.pnl<0?"neg":"");
+    $("#s-roe").textContent=pct(c.roe,0)+T(" of your margin"," de tu margen")+(c.liq?T(" (liquidated)"," (liquidado)"):"");
+    $("#s-liq").textContent=fmt$(c.lp);
+    $("#s-liqd").textContent=(c.lm*100).toFixed(1)+"% "+(S.dir===1?T("below entry","por debajo de la entrada"):T("above entry","por encima de la entrada"));
+    $("#s-px").textContent=fmt$(S.entry*(1+S.move/100));
+    $("#run-msg").textContent=S.msg();
+    var mood=c.liq?"dead":c.roe>=25?"rich":c.roe<=-40?"shocked":c.roe<=-10?"worried":"happy";
+    if(char.dataset.mood!==mood)setChar(char,mood);
+    gauge(c);pathDraw(c);
+    if(c.liq&&!S.wasLiq){pow.classList.remove("show");void pow.offsetWidth;pow.classList.add("show");var pn=$("#levpanel");pn.classList.remove("shake");void pn.offsetWidth;pn.classList.add("shake")}
+    if(!c.liq)pow.classList.remove("show");
+    S.wasLiq=c.liq;return c;
+  }
+  function lock(on){lev.disabled=mv.disabled=on;$("#b-long").disabled=$("#b-short").disabled=on;$("#run").disabled=on}
+  lev.addEventListener("input",function(){S.lev=+lev.value;S.path=[S.move];render()});
+  mv.addEventListener("input",function(){S.move=+mv.value;S.path=[S.move];render()});
+  function dir(d){S.dir=d;$("#b-long").setAttribute("aria-pressed",d===1);$("#b-short").setAttribute("aria-pressed",d===-1);S.path=[S.move];render()}
+  $("#b-long").addEventListener("click",function(){dir(1)});
+  $("#b-short").addEventListener("click",function(){dir(-1)});
+  $("#reset").addEventListener("click",function(){if(S.running)return;S.move=0;mv.value=0;S.path=[0];S.msg=function(){return T("Back to $3,000. Press RUN THE MARKET to try again.","De vuelta a $3,000. Presiona CORRER EL MERCADO para intentar de nuevo.")};render()});
+  $("#run").addEventListener("click",function(){
+    if(S.running)return;
+    S.running=true;lock(true);S.move=0;mv.value=0;S.path=[0];
+    S.msg=function(){return T("The market is moving...","El mercado se está moviendo...")};render();
+    var i=0,t=setInterval(function(){
+      i++;
+      var nm=clamp(S.path[i-1]+(Math.random()-.5)*3.2,-30,30);
+      S.path.push(nm);S.move=nm;mv.value=nm;
+      var c=render();
+      if(c.liq||i>=120){
+        clearInterval(t);S.running=false;lock(false);
+        var steps=i,pn=c.pnl,ro=c.roe;
+        S.msg=c.liq?function(){return T("BOOM. Liquidated after "+steps+" of 120 steps. Try lower leverage and run it again.","¡BOOM! Liquidado tras "+steps+" de 120 pasos. Prueba con menos apalancamiento y corre de nuevo.")}
+                   :function(){return T("You survived the day: "+sgn$(pn)+" ("+pct(ro,0)+" of margin). Try 20x on the same kind of day.","Sobreviviste el día: "+sgn$(pn)+" ("+pct(ro,0)+" del margen). Prueba 20x en un día parecido.")};
+        render();
+      }
+    },45);
+  });
+  render();
+  onLang(function(){setPow();render()});
+})();
+
+/* ---------- ch4 funding ---------- */
+(function(){
+  var s=$("#crowd"),trk=$("#trk");
+  for(var i=0;i<6;i++){var c=document.createElement("i");c.style.setProperty("--i",i);c.textContent="$";trk.appendChild(c)}
+  function r(){
+    var c=+s.value,rate=c/100*0.1,perp=3000*(1+c/100*0.004);
+    $("#crowd-v").textContent=c===0?T("Balanced","Equilibrado"):(c>0?T("Too many longs","Demasiados largos"):T("Too many shorts","Demasiados cortos"));
+    $("#f-perp").textContent=fmt$(perp,2);
+    $("#f-rate").textContent=(rate>0?"+":"")+rate.toFixed(3)+"%";
+    var day=-10000*rate/100*3;
+    var d=$("#f-day");d.textContent=(day>=0?"+":"-")+"$"+Math.abs(day).toFixed(0)+" "+T("/ day","/ día");d.className="big "+(day>0?"pos":day<0?"neg":"");
+    $("#f-title").textContent=c===0?T("NOBODY PAYS","NADIE PAGA"):(c>0?T("LONGS PAY SHORTS","LOS LARGOS PAGAN A LOS CORTOS"):T("SHORTS PAY LONGS","LOS CORTOS PAGAN A LOS LARGOS"));
+    var yr=Math.abs(rate*3*365).toFixed(1);
+    $("#f-yr").textContent=c===0?T("Balanced market, no funding.","Mercado equilibrado, sin financiamiento."):T("About "+yr+"% a year on position size","Aprox. "+yr+"% al año sobre el tamaño de la posición");
+    $("#f-say").textContent=c===0?T("Perp equals spot. Nobody owes anybody.","El perp es igual al spot. Nadie le debe a nadie."):c>0?T("Perp above spot means too many longs. The crowded side pays, which nudges the price back down.","Perp por encima del spot significa demasiados largos. El lado saturado paga, y eso empuja el precio hacia abajo."):T("Perp below spot means too many shorts. Shorts pay longs, which nudges the price back up.","Perp por debajo del spot significa demasiados cortos. Los cortos pagan a los largos, y eso empuja el precio hacia arriba.");
+    var idle=c===0;cls(trk,"idle",idle);cls(trk,"rev",c<0);
+    var dur=3.2-2.6*Math.abs(c)/100;trk.style.setProperty("--dur",dur+"s");trk.style.setProperty("--gap",(dur/6)+"s");
+    $("#tl").style.transform=c>0?"rotate(-3deg)":"none";$("#ts").style.transform=c<0?"rotate(3deg)":"none";
+  }
+  s.addEventListener("input",r);r();onLang(r);
+})();
+
+/* ---------- ch5 order book ---------- */
+(function(){
+  var ASKS=[[3001,1.4],[3001.5,2.1],[3002.5,4.2],[3003.5,6],[3005,9]];
+  var BIDS=[[3000.5,3],[3000,5.5],[2999.5,2.8],[2998.5,6],[2997,8]];
+  var sz=$("#osz"),busy=false,eaten=[],fillState=null,pipeIdx=-1;
+  function msgs(){return [T("Trader: you press BUY.","Trader: tú presionas COMPRAR."),T("Gateway: login and permissions look fine.","Gateway: tu sesión y permisos están bien."),T("Risk engine: enough margin for this size? Yes.","Motor de riesgo: ¿hay margen suficiente para este tamaño? Sí."),T("Matching engine: grabbing the cheapest sellers...","Motor de emparejamiento: tomando a los vendedores más baratos..."),T("Settlement: balances and fees updated.","Cierre: saldos y comisiones actualizados.")]}
+  function pipeMsg(){$("#pipe-msg").textContent=pipeIdx<0?T("Pick a size, then press MARKET BUY.","Elige un tamaño y presiona COMPRA A MERCADO."):msgs()[pipeIdx]}
+  function draw(){
+    var h="";
+    ASKS.slice().reverse().forEach(function(a,k){var i=ASKS.length-1-k;var e=eaten[i]||0;h+='<tr class="ask'+(e>=a[1]-1e-9?" eaten":e>0?" part":"")+'"><td><i class="lv" style="width:'+(a[1]/9*100)+'%;right:0;left:auto"></i><span style="color:var(--red);font-weight:900">'+a[0].toFixed(2)+'</span></td><td style="text-align:right"><span>'+(a[1]-e>0?(a[1]-e).toFixed(1):a[1].toFixed(1))+'</span></td></tr>'});
+    h+='<tr><td colspan="2" class="spread">'+T("SPREAD $0.50","DIFERENCIAL $0.50")+'</td></tr>';
+    BIDS.forEach(function(b){h+='<tr class="bid"><td><i class="lv" style="width:'+(b[1]/9*100)+'%;right:0;left:auto"></i><span style="color:var(--green);font-weight:900">'+b[0].toFixed(2)+'</span></td><td style="text-align:right"><span>'+b[1].toFixed(1)+'</span></td></tr>'});
+    $("#book").innerHTML=h;
+  }
+  function showFill(){
+    $("#o-avg2").textContent=T("best ask is $3,001.00","el mejor precio de venta es $3,001.00");
+    var f=fillState;
+    if(!f){["#o-avg","#o-slip","#o-fee","#o-fill"].forEach(function(s){$(s).textContent="-"});$("#o-fill2").textContent="";return}
+    $("#o-avg").textContent=fmt$(f.avg,2);$("#o-slip").textContent=fmt$(f.slip,2);
+    $("#o-fee").textContent=fmt$(f.cost*0.0005,2);
+    $("#o-fill").textContent=f.got.toFixed(1)+" ETH";
+    $("#o-fill2").textContent=f.rem>1e-9?T("Book ran out! "+f.rem.toFixed(1)+" ETH unfilled","¡Se acabó el libro! Faltaron "+f.rem.toFixed(1)+" ETH"):T("worth "+fmt$(f.cost,0),"valen "+fmt$(f.cost,0));
+  }
+  function reset(){eaten=[];fillState=null;pipeIdx=-1;draw();showFill();pipeMsg();$$("#pipe .node").forEach(function(n){n.className="node"})}
+  sz.addEventListener("input",function(){$("#osz-v").textContent=sz.value+" ETH"});
+  $("#breset").addEventListener("click",function(){if(!busy)reset()});
+  $("#buy").addEventListener("click",function(){
+    if(busy)return;busy=true;reset();$("#buy").disabled=true;
+    var nodes=$$("#pipe .node"),i=0;
+    (function step(){
+      nodes.forEach(function(n,k){n.className="node"+(k<i?" done":"")+(k===i?" on":"")});
+      pipeIdx=i;pipeMsg();
+      if(i===3)fill();
+      i++;
+      if(i<nodes.length)setTimeout(step,650);else setTimeout(function(){nodes.forEach(function(n){n.className="node done"});busy=false;$("#buy").disabled=false},650);
+    })();
+  });
+  function fill(){
+    var rem=+sz.value,cost=0,got=0;eaten=[];
+    for(var k=0;k<ASKS.length&&rem>1e-9;k++){var t=Math.min(rem,ASKS[k][1]);cost+=t*ASKS[k][0];got+=t;rem-=t;eaten[k]=t}
+    var avg=cost/got;
+    fillState={avg:avg,slip:avg-3001,cost:cost,got:got,rem:rem};
+    draw();showFill();
+  }
+  reset();
+  onLang(function(){draw();showFill();pipeMsg()});
+})();
+
+/* ---------- ch6 options ---------- */
+(function(){
+  var type="call",px=$("#opx");
+  function pay(p){return (type==="call"?Math.max(p-100,0):Math.max(100-p,0))-2}
+  function X(p){return 14+(p-80)/40*292}
+  function Y(v){return 160-(v+4)/26*140}
+  function r(){
+    var p=+px.value,v=pay(p);
+    $("#opx-v").textContent="$"+p;
+    $("#op-val").textContent="$"+(v+2);
+    var e=$("#op-pnl");e.textContent=(v>0?"+":v<0?"-":"")+"$"+Math.abs(v);e.className="big "+(v>0?"pos":v<0?"neg":"");
+    $("#op-note").textContent=v<=-2?T("worst case: the $2 premium","peor caso: la prima de $2"):v<0?T("still under water","aún en pérdida"):v===0?T("break-even","punto de equilibrio"):T("in profit!","¡en ganancia!");
+    var pts=[];for(var q=80;q<=120;q++)pts.push(X(q).toFixed(1)+","+Y(pay(q)).toFixed(1));
+    var g='<line x1="14" x2="306" y1="'+Y(0)+'" y2="'+Y(0)+'" stroke="#6B7280"/><line x1="'+X(100)+'" x2="'+X(100)+'" y1="10" y2="172" stroke="#6B7280" stroke-dasharray="4 4"/><text x="'+(X(100)+4)+'" y="22">strike $100</text>';
+    g+='<text x="16" y="'+(Y(-2)+14)+'" style="fill:#FF3B30">'+T("max loss = premium","pérdida máx. = prima")+'</text>';
+    g+='<polyline fill="none" stroke="'+(type==="call"?"#22C56E":"#FF3B30")+'" stroke-width="5" stroke-linejoin="round" points="'+pts.join(" ")+'"/>';
+    g+='<circle cx="'+X(p)+'" cy="'+Y(v)+'" r="8" fill="#FFD60A" stroke="'+INK+'" stroke-width="3.5"/>';
+    g+='<text x="14" y="186">$80</text><text x="306" y="186" text-anchor="end">$120</text>';
+    $("#opt").innerHTML=g;
+  }
+  function set(t){type=t;$("#o-call").setAttribute("aria-pressed",t==="call");$("#o-put").setAttribute("aria-pressed",t==="put");r()}
+  $("#o-call").addEventListener("click",function(){set("call")});
+  $("#o-put").addEventListener("click",function(){set("put")});
+  px.addEventListener("input",r);r();onLang(r);
+})();
+
+/* ---------- ch7 cex/dex ---------- */
+(function(){
+  var cur="ok";
+  function T7(){return {
+   ok:{cex:[T("FUNDS OK","FONDOS OK"),0,T("The company holds your money and runs the order book. Fast and deep, but you trust the company.","La empresa guarda tu dinero y maneja el libro de órdenes. Rápido y con mucha liquidez, pero confías en la empresa.")],
+       dex:[T("FUNDS OK","FONDOS OK"),0,T("Your funds sit in a smart contract, controlled by your wallet. Transparent, but code can have bugs.","Tus fondos están en un contrato inteligente, controlado por tu wallet. Es transparente, pero el código puede tener errores.")]},
+   co:{cex:[T("FUNDS AT RISK","FONDOS EN RIESGO"),1,T("If the company misuses money or fails, you become a creditor in bankruptcy and may wait years, or not get everything back.","Si la empresa usa mal el dinero o quiebra, te vuelves acreedor en la quiebra y puedes esperar años, o no recuperar todo.")],
+       dex:[T("FUNDS OK","FONDOS OK"),0,T("No company holds your coins, so a company failing does not freeze your wallet. The venue's own risks still apply.","Ninguna empresa guarda tus monedas, así que si una empresa quiebra tu wallet no se congela. Los riesgos propios de la plataforma siguen ahí.")]},
+   bug:{cex:[T("FUNDS OK","FONDOS OK"),0,T("A bug in one smart contract does not touch a company's private systems. It has other risks: hacks, fraud, freezes.","Un error en un contrato inteligente no afecta los sistemas privados de una empresa. Tiene otros riesgos: hackeos, fraude, congelamientos.")],
+        dex:[T("FUNDS AT RISK","FONDOS EN RIESGO"),1,T("If the contract has a flaw, attackers can drain what is locked in it. No support desk will reverse it.","Si el contrato tiene una falla, los atacantes pueden vaciar lo que hay dentro. Ningún soporte lo revertirá.")]}
+  }}
+  function set(k,anim){
+    cur=k;var Tt=T7();
+    $$("[data-sc]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.sc===k)});
+    ["cex","dex"].forEach(function(v){var d=Tt[k][v],el=$("#v-"+v);cls(el,"bad",d[1]);$("#"+v+"-st").textContent=d[0];$("#"+v+"-tx").textContent=d[2];
+      if(anim){var svg=$("svg",el);svg.style.animation="none";void svg.getBoundingClientRect();svg.style.animation=""}})
+  }
+  $$("[data-sc]").forEach(function(b){b.addEventListener("click",function(){set(b.dataset.sc,true)})});
+  set("ok");onLang(function(){set(cur)});
+})();
+
+/* ---------- ch8 ftx ---------- */
+(function(){
+  var step=0;
+  function r(){
+    var H=[T("STEP 1: THE PROMISE","PASO 1: LA PROMESA"),T("STEP 2: THE LEAK","PASO 2: LA FUGA"),T("STEP 3: SPECIAL RULES","PASO 3: REGLAS ESPECIALES"),T("STEP 4: CIRCULAR COLLATERAL","PASO 4: COLATERAL CIRCULAR"),T("STEP 5: THE RUN","PASO 5: LA CORRIDA"),T("STEP 6: THE EMPTY VAULT","PASO 6: LA BÓVEDA VACÍA")];
+    var SAY=[
+     [T("FTX said customer funds were held safely. Customers deposited money and traded perps and futures.","FTX decía que los fondos de los clientes estaban a salvo. Los clientes depositaban dinero y operaban perps y futuros."),"calm"],
+     [T("Billions of dollars of customer deposits were moved to Alameda and spent on trading, loans and investments. Court proceedings established this.","Miles de millones de dólares de depósitos de clientes se movieron a Alameda y se gastaron en trading, préstamos e inversiones. El juicio lo estableció."),"alarm"],
+     [T("Alameda was reportedly allowed to run a negative balance and skip the automatic liquidation every other trader faced. The referee had a favourite player.","Según los reportes, a Alameda se le permitía tener saldo negativo y librarse de la liquidación automática que sufría cualquier otro trader. El árbitro tenía jugador favorito."),"alarm"],
+     [T("Much of Alameda's balance sheet was FTT, a token FTX created. If FTT fell, both companies would be hit at once.","Gran parte del balance de Alameda era FTT, un token creado por FTX. Si el FTT caía, las dos empresas se hundían a la vez."),"calm"],
+     [T("2 Nov 2022: a report on Alameda's balance sheet raised doubts. By 6 Nov a big rival said it would sell its FTT. Customers rushed to withdraw.","2 nov 2022: un reportaje sobre el balance de Alameda generó dudas. El 6 de nov un gran rival dijo que vendería su FTT. Los clientes corrieron a retirar."),"alarm"],
+     [T("The money was not there. FTX halted withdrawals and filed for Chapter 11 bankruptcy on 11 Nov 2022.","El dinero no estaba. FTX frenó los retiros y se declaró en quiebra (Capítulo 11) el 11 de nov de 2022."),"alarm"]
+    ];
+    $$("#ftx [data-s]").forEach(function(g){g.style.display=g.dataset.s.split(",").indexOf(String(step))>-1?"":"none"});
+    $("#n-ftx rect").setAttribute("fill",step===5?"#6B7280":"#22C56E");
+    $("#n-ftx").style.display=step===5?"none":"";
+    $("#ftx-h").textContent=H[step];$("#ftx-say").textContent=SAY[step][0];setChar($("#ftx-owl"),SAY[step][1]);
+    $$("#stepbar i").forEach(function(i,k){cls(i,"on",k<=step)});
+    $("#fprev").disabled=step===0;$("#fnext").disabled=step===5;$("#fstep").textContent=(step+1)+" / 6";
+  }
+  $("#fnext").addEventListener("click",function(){if(step<5){step++;r()}});
+  $("#fprev").addEventListener("click",function(){if(step>0){step--;r()}});
+  r();onLang(r);
+})();
+
+/* ---------- ch9 survival ---------- */
+(function(){
+  var items=[["Practise first on a testnet or paper-trading account.","Practica primero en una testnet o cuenta de práctica."],["Use low leverage (1-3x) or none while learning.","Usa poco apalancamiento (1-3x) o ninguno mientras aprendes."],["Prefer isolated margin so one trade cannot drain the account.","Prefiere margen aislado para que una operación no vacíe la cuenta."],["Always set a stop-loss, and size the trade from it.","Siempre pon un stop-loss y calcula el tamaño de la operación a partir de él."],["Risk 1-2% of the account per trade at most.","Arriesga como máximo 1-2% de la cuenta por operación."],["Check the liquidation price before confirming.","Revisa el precio de liquidación antes de confirmar."],["Know the funding rate before holding a perp for days.","Conoce la tasa de financiamiento antes de mantener un perp por días."],["Turn on two-factor login with an authenticator app.","Activa la verificación en dos pasos con una app autenticadora."],["Keep only trading money on the exchange.","Deja en el exchange solo el dinero con el que operas."],["Only trade money you can afford to lose entirely.","Opera solo con dinero que puedas perder por completo."]];
+  var ul=$("#chk"),spans=[];
+  items.forEach(function(t,i){var li=document.createElement("li"),l=document.createElement("label");l.innerHTML='<input type="checkbox" id="ck'+i+'"><span></span>';var sp=$("span",l);sp.textContent=t[0];spans.push(sp);li.appendChild(l);ul.appendChild(li);
+    $("input",l).addEventListener("change",function(){cls(l,"done",this.checked);var n=$$("#chk input:checked").length;$("#chk-m").style.width=(n/items.length*100)+"%"})});
+  function r(){
+    spans.forEach(function(sp,i){sp.textContent=T(items[i][0],items[i][1])});
+    var acc=+$("#c-acc").value,risk=+$("#c-risk").value,ent=+$("#c-ent").value,stop=+$("#c-stop").value,lev=+$("#c-lev").value;
+    if(!(acc>0&&risk>0&&ent>0&&stop>0)){$("#r-msg").innerHTML="";return}
+    var loss=acc*risk/100,notional=loss/(stop/100),margin=notional/lev,liq=(1/lev-0.005)*100;
+    $("#r-not").textContent=fmt$(notional);$("#r-units").textContent=(notional/ent).toFixed(3)+" "+T("units at entry","unidades a la entrada");
+    $("#r-mar").textContent=fmt$(margin);$("#r-loss").textContent=fmt$(loss);$("#r-liq").textContent=liq.toFixed(1)+"%";
+    var m=$("#r-msg");
+    if(margin>acc)m.innerHTML='<div class="warn" style="display:block"><b>'+T("Not enough money.","No alcanza el dinero.")+'</b> '+T("You would need "+fmt$(margin)+" of margin but have "+fmt$(acc)+". Raise leverage a little or pick a closer stop.","Necesitarías "+fmt$(margin)+" de margen pero tienes "+fmt$(acc)+". Sube un poco el apalancamiento o elige un stop más cercano.")+'</div>';
+    else if(stop>=liq)m.innerHTML='<div class="warn" style="display:block"><b>'+T("Your stop is beyond liquidation.","Tu stop está más allá de la liquidación.")+'</b> '+T("You would be liquidated at about "+liq.toFixed(1)+"% before your "+stop+"% stop triggers. Lower the leverage.","Te liquidarían a cerca de "+liq.toFixed(1)+"% antes de que se active tu stop de "+stop+"%. Baja el apalancamiento.")+'</div>';
+    else m.innerHTML='<div class="okmsg"><b>'+T("Stop comes first.","El stop llega primero.")+'</b> '+T("Your stop ("+stop+"%) sits inside the liquidation distance ("+liq.toFixed(1)+"%), so the loss is about "+fmt$(loss)+" plus fees.","Tu stop ("+stop+"%) queda dentro de la distancia de liquidación ("+liq.toFixed(1)+"%), así que la pérdida es de unos "+fmt$(loss)+" más comisiones.")+'</div>';
+  }
+  ["c-acc","c-risk","c-ent","c-stop","c-lev"].forEach(function(id){$("#"+id).addEventListener("input",r)});r();onLang(r);
+})();
+
+/* ---------- ch10 quiz ---------- */
+(function(){
+  var Q=[
+   ["You post $400 and open a $2,000 position. What leverage is that?","Pones $400 y abres una posición de $2,000. ¿Qué apalancamiento es?",["2x","5x","10x","20x"],["2x","5x","10x","20x"],1,"2,000 ÷ 400 = 5x.","2,000 ÷ 400 = 5x."],
+   ["Roughly how far must price move against a 20x long to liquidate it?","¿Cuánto debe moverse el precio en contra de un largo 20x para liquidarlo, aproximadamente?",["About 20%","About 10%","About 5%","About 1%"],["Cerca de 20%","Cerca de 10%","Cerca de 5%","Cerca de 1%"],2,"100 ÷ 20 = about 5%.","100 ÷ 20 = cerca de 5%."],
+   ["A perp trades above the spot price. Who pays funding?","El perp cotiza por encima del precio spot. ¿Quién paga el financiamiento?",["Shorts pay longs","Longs pay shorts","The exchange pays everyone","Nobody"],["Los cortos pagan a los largos","Los largos pagan a los cortos","El exchange paga a todos","Nadie"],1,"Too many longs, so longs pay shorts.","Hay demasiados largos, así que los largos pagan a los cortos."],
+   ["What is the most a buyer of an option can lose?","¿Cuánto es lo máximo que puede perder quien compra una opción?",["Unlimited","The whole account","The premium paid","Ten times the premium"],["Ilimitado","Toda la cuenta","La prima pagada","Diez veces la prima"],2,"The ticket price, the premium.","El precio del boleto: la prima."],
+   ["Which margin mode limits the damage of one bad trade?","¿Qué modo de margen limita el daño de una mala operación?",["Cross margin","Isolated margin","Inverse margin","No margin"],["Margen cruzado","Margen aislado","Margen inverso","Sin margen"],1,"Isolated margin risks only that position's margin.","El margen aislado arriesga solo el margen de esa posición."],
+   ["You are short 0.1 BTC at $90,000 and price rises to $93,000. Result?","Estás corto 0.1 BTC a $90,000 y el precio sube a $93,000. ¿Resultado?",["+$300","-$300","-$3,000","+$3,000"],["+$300","-$300","-$3,000","+$3,000"],1,"0.1 × $3,000 = $300 loss, since shorts lose when price rises.","0.1 × $3,000 = $300 de pérdida, porque los cortos pierden cuando el precio sube."],
+   ["Why do exchanges liquidate using the mark price?","¿Por qué los exchanges liquidan con el precio de referencia (mark price)?",["It is always higher","It stops one venue's price being faked to trigger liquidations","It is cheaper","It is required by law everywhere"],["Siempre es más alto","Evita que se falsee el precio de una sola plataforma para provocar liquidaciones","Es más barato","La ley lo exige en todas partes"],1,"An average across venues is harder to manipulate.","Un promedio entre plataformas es más difícil de manipular."],
+   ["Which was a core problem at FTX and Alameda?","¿Cuál fue un problema central en FTX y Alameda?",["Customer funds were used by Alameda","The order book ran too slowly","Options were mispriced","Funding rates were too low"],["Alameda usó fondos de los clientes","El libro de órdenes era demasiado lento","Las opciones estaban mal valuadas","Las tasas de financiamiento eran muy bajas"],0,"Customer deposits were moved to Alameda and spent.","Los depósitos de los clientes se movieron a Alameda y se gastaron."]
+  ];
+  var i=0,score=0,picked=null,confettiDone=false,box=$("#quiz"),owlEl=$("#q-owl");
+  function conf(){var cols=["#FF2E88","#19B5FE","#FFD60A","#22C56E"];for(var k=0;k<70;k++){var c=document.createElement("i");c.className="confetti";c.style.left=Math.random()*100+"vw";c.style.background=cols[k%4];c.style.animationDelay=Math.random()*.6+"s";c.style.animationDuration=1.4+Math.random()*1.4+"s";document.body.appendChild(c);setTimeout(function(e){e.remove()},3600,c)}}
+  function draw(){
+    if(i>=Q.length){
+      var great=score>=7;setChar(owlEl,great?"proud":score>=4?"calm":"alarm");
+      box.innerHTML='<div class="qn">'+T("FINAL SCORE","PUNTAJE FINAL")+'</div><div id="score">'+score+' / '+Q.length+'</div><p style="text-align:center;font-size:19px;margin:10px 0">'+(great?T("Professor Perp is impressed. You know more than most people trading these.","El Profesor Perp está impresionado. Sabes más que la mayoría de quienes operan esto."):score>=4?T("Solid start. Re-read Chapters 3 and 4 and try again.","Buen comienzo. Relee los capítulos 3 y 4 e inténtalo de nuevo."):T("Nice try. Replay the leverage lab, then retake the quiz.","Buen intento. Vuelve a jugar el laboratorio de apalancamiento y repite el quiz."))+'</p><div style="text-align:center"><button class="btn mg" id="again">'+T("PLAY AGAIN","JUGAR DE NUEVO")+'</button></div>';
+      $("#again").addEventListener("click",function(){i=0;score=0;picked=null;confettiDone=false;setChar(owlEl,"calm");draw()});
+      if(great&&!confettiDone){confettiDone=true;conf()}
+      return;
+    }
+    var q=Q[i],qq=T(q[0],q[1]),opts=T(q[2],q[3]);
+    box.innerHTML='<div class="qn">'+T("QUESTION "+(i+1)+" OF "+Q.length,"PREGUNTA "+(i+1)+" DE "+Q.length)+'</div><div class="qq"></div><div class="opts"></div><div class="bubble" id="fb" style="display:none"></div><div style="margin-top:12px"><button class="btn" id="nx" style="display:none"></button></div>';
+    $(".qq",box).textContent=qq;
+    opts.forEach(function(t,k){
+      var b=document.createElement("button");b.className="opt";b.textContent=t;
+      b.addEventListener("click",function(){
+        if(picked!==null)return;
+        picked=k;if(k===q[4])score++;
+        mark();
+      });
+      $(".opts",box).appendChild(b);
+    });
+    if(picked!==null)mark();else setChar(owlEl,"calm");
+  }
+  function mark(){
+    var q=Q[i],ok=picked===q[4];
+    $$(".opt",box).forEach(function(o,n){o.disabled=true;if(n===q[4])o.classList.add("right");else if(n===picked)o.classList.add("wrong")});
+    setChar(owlEl,ok?"proud":"alarm");
+    var fb=$("#fb");fb.style.display="block";fb.innerHTML="<b>"+(ok?T("KA-POW! Correct.","¡KA-POW! Correcto."):T("Not quite.","No exactamente."))+"</b> ";fb.appendChild(document.createTextNode(T(q[5],q[6])));
+    var nx=$("#nx");nx.style.display="inline-block";nx.textContent=i===Q.length-1?T("SEE SCORE ▶","VER RESULTADO ▶"):T("NEXT ▶","SIGUIENTE ▶");
+    nx.addEventListener("click",function(){i++;picked=null;setChar(owlEl,"calm");draw()});
+  }
+  draw();onLang(draw);
+})();
+
+/* ---------- start ---------- */
+prep();applyStatic();
+})();
+
+</script>
+</body>
+</html>
